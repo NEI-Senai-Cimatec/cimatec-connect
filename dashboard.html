@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Dados</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/estilo.css?v=20261204c">
+</head>
+
+<body>
+  <main id="conteudo" class="secao container">
+    <div class="secao-titulo">
+      <div>
+        <h1 style="margin-bottom:6px">Painel de dados do ecossistema</h1>
+        <p class="muted" style="margin:0;max-width:70ch">Síntese da distribuição territorial, vocação setorial,
+          maturidade operacional e fontes de financiamento das startups mapeadas.</p>
+      </div>
+      <button class="botao" id="baixar-csv">Baixar planilha (CSV)</button>
+    </div>
+
+    <div class="explorar-layout">
+      <!-- PAINEL LATERAL ESQUERDO COM FILTROS RETRÁTEIS (IGUAL À ABA EXPLORAR) -->
+      <aside class="painel-filtros" aria-label="Filtros do painel de dados">
+        <div class="painel-filtros-topo painel-filtros-topo-empilhado">
+          <div class="painel-filtros-topo-acoes">
+            <button type="button" class="botao botao-linha botao-pequeno" id="d-alternar-filtros">Expandir</button>
+            <button type="button" class="botao botao-linha botao-pequeno" id="d-limpar">Limpar</button>
+          </div>
+          <h2>Filtros (<span id="d-qtd-filtros">0</span>)</h2>
+        </div>
+
+        <details class="filtro-categoria-acordeao" open>
+          <summary class="filtro-categoria-titulo"><span>Localização</span></summary>
+          <div class="filtro-categoria-corpo">
+            <details class="filtro-acordeao" open>
+              <summary class="filtro-acordeao-titulo"><span>Abrangência</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="d-escopo" type="search" list="dl-d-escopo" placeholder="Nacional ou Internacional..."
+                  aria-label="Abrangência">
+                <datalist id="dl-d-escopo"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>País</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="d-pais" type="search" list="dl-d-pais" placeholder="Digite ou selecione..."
+                  aria-label="País">
+                <datalist id="dl-d-pais"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao" open>
+              <summary class="filtro-acordeao-titulo"><span>Região</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="d-regiao" type="search" list="dl-d-regiao" placeholder="Digite ou selecione..."
+                  aria-label="Região">
+                <datalist id="dl-d-regiao"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao" open>
+              <summary class="filtro-acordeao-titulo"><span>Estado (UF)</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="d-uf" type="search" list="dl-d-uf" placeholder="Digite ou selecione..."
+                  aria-label="Estado (UF)">
+                <datalist id="dl-d-uf"></datalist>
+              </div>
+            </details>
+          </div>
+        </details>
+
+        <details class="filtro-categoria-acordeao" open>
+          <summary class="filtro-categoria-titulo"><span>Mercado &amp; Operação</span></summary>
+          <div class="filtro-categoria-corpo">
+            <details class="filtro-acordeao" open>
+              <summary class="filtro-acordeao-titulo"><span>Setor produtivo</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="d-setor" type="search" list="dl-d-setor" placeholder="Digite ou selecione..."
+                  aria-label="Setor produtivo">
+                <datalist id="dl-d-setor"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao" open>
+              <summary class="filtro-acordeao-titulo"><span>Estágio de maturidade</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="d-estagio" type="search" list="dl-d-estagio" placeholder="Digite ou selecione..."
+                  aria-label="Estágio de maturidade">
+                <datalist id="dl-d-estagio"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Modelo de negócio</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="d-modelo" type="search" list="dl-d-modelo" placeholder="Digite ou selecione..."
+                  aria-label="Modelo de negócio">
+                <datalist id="dl-d-modelo"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Público-alvo</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="d-publico" type="search" list="dl-d-publico" placeholder="Digite ou selecione..."
+                  aria-label="Público-alvo">
+                <datalist id="dl-d-publico"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Presença / Programa</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="d-diferencial" type="search" list="dl-d-diferencial" placeholder="Digite ou selecione..."
+                  aria-label="Presença ou Programa">
+                <datalist id="dl-d-diferencial"></datalist>
+              </div>
+            </details>
+          </div>
+        </details>
+        <p class="muted" style="font-size:0.82rem;margin:12px 0 0">Dúvida em algum termo? <a href="sobre.html#glossario">Consulte o Glossário →</a></p>
+      </aside>
+
+      <div class="explorar-conteudo">
+        <!-- 3 INDICADORES-CHAVE (VISÍVEIS EM TODOS OS PLANOS) -->
+        <div class="resumo-humano-kpis" id="kpis"></div>
+
+        <!-- ABAS DE VISUALIZAÇÃO (Startups | Fontes de capital | Editais) -->
+        <div class="dash-abas" role="tablist" aria-label="Categorias de gráficos">
+          <button type="button" class="dash-tab ativo" data-dash-aba="startups" role="tab" aria-selected="true">Startups</button>
+          <button type="button" class="dash-tab" data-dash-aba="capital" role="tab" aria-selected="false">Fontes de capital</button>
+          <button type="button" class="dash-tab" data-dash-aba="editais" role="tab" aria-selected="false">Editais</button>
+        </div>
+
+        <!-- CONTEÚDO ANALÍTICO (BORRADO NO PLANO BÁSICO) -->
+        <div id="dashboard-conteudo-wrap" class="dashboard-conteudo-wrap">
+          <div id="dashboard-conteudo-premium">
+            <div id="aba-startups" class="dash-aba-painel">
+              <!-- MAPA GEORREFERENCIADO DO ECOSSISTEMA -->
+              <section class="painel-humano-bloco" style="margin-bottom:20px">
+                <div class="painel-humano-cabecalho">
+                  <div>
+                    <h2>Mapa georreferenciado das startups</h2>
+                    <p class="muted" id="sub-mapa-dash">Distribuição territorial das startups mapeadas no recorte selecionado.</p>
+                  </div>
+                </div>
+                <div id="mapa-dash" role="region" aria-label="Mapa georreferenciado das startups no painel"></div>
+              </section>
+
+              <!-- BLOCO 1: SETORES E GEOGRAFIA -->
+              <div class="painel-humano-grade-2">
+                <section class="painel-humano-bloco">
+                  <div class="painel-humano-cabecalho dash-cabecalho-acoes">
+                    <div>
+                      <h2>Setores produtivos com maior número de startups</h2>
+                      <p class="muted" id="sub-setor">Participação dos 10 principais setores no recorte selecionado.</p>
+                    </div>
+                    <div class="grafico-acoes" data-export-id="g-setor">
+                      <button type="button" class="botao-export" data-fmt="png">PNG</button>
+                      <button type="button" class="botao-export" data-fmt="svg">SVG</button>
+                      <button type="button" class="botao-export" data-fmt="csv">CSV</button>
+                    </div>
+                  </div>
+                  <div class="grafico-caixa grafico-caixa-alta"><canvas id="g-setor"></canvas></div>
+                </section>
+
+                <section class="painel-humano-bloco">
+                  <div class="painel-humano-cabecalho dash-cabecalho-acoes">
+                    <div>
+                      <h2>Distribuição por Estado no Brasil (UF)</h2>
+                      <p class="muted" id="sub-uf">Estados brasileiros com maior volume de empresas mapeadas.</p>
+                    </div>
+                    <div class="grafico-acoes" data-export-id="g-uf">
+                      <button type="button" class="botao-export" data-fmt="png">PNG</button>
+                      <button type="button" class="botao-export" data-fmt="svg">SVG</button>
+                      <button type="button" class="botao-export" data-fmt="csv">CSV</button>
+                    </div>
+                  </div>
+                  <div class="grafico-caixa grafico-caixa-alta"><canvas id="g-uf"></canvas></div>
+                </section>
+              </div>
+
+              <!-- BLOCO 1B: DISTRIBUIÇÃO GEOGRÁFICA POR PAÍS -->
+              <section class="painel-humano-bloco" style="margin-bottom:20px">
+                <div class="painel-humano-cabecalho dash-cabecalho-acoes">
+                  <div>
+                    <h2>Distribuição geográfica por País</h2>
+                    <p class="muted" id="sub-pais">Países com maior volume de startups mapeadas.</p>
+                  </div>
+                  <div class="grafico-acoes" data-export-id="g-pais">
+                    <button type="button" class="botao-export" data-fmt="png">PNG</button>
+                    <button type="button" class="botao-export" data-fmt="svg">SVG</button>
+                    <button type="button" class="botao-export" data-fmt="csv">CSV</button>
+                  </div>
+                </div>
+                <div class="grafico-caixa grafico-caixa-alta"><canvas id="g-pais"></canvas></div>
+              </section>
+
+              <!-- BLOCO 2: MATURIDADE E FINANCIAMENTO -->
+              <div class="painel-humano-grade-2">
+                <section class="painel-humano-bloco">
+                  <div class="painel-humano-cabecalho dash-cabecalho-acoes">
+                    <div>
+                      <h2>Estágio de maturidade operacional</h2>
+                      <p class="muted">Volume de empresas em cada fase de desenvolvimento, da ideação à escala.</p>
+                    </div>
+                    <div class="grafico-acoes" data-export-id="g-estagio">
+                      <button type="button" class="botao-export" data-fmt="png">PNG</button>
+                      <button type="button" class="botao-export" data-fmt="svg">SVG</button>
+                      <button type="button" class="botao-export" data-fmt="csv">CSV</button>
+                    </div>
+                  </div>
+                  <div class="grafico-caixa"><canvas id="g-estagio"></canvas></div>
+                </section>
+
+                <section class="painel-humano-bloco">
+                  <div class="painel-humano-cabecalho dash-cabecalho-acoes">
+                    <div>
+                      <h2>Fontes de financiamento e capital</h2>
+                      <p class="muted">Modalidade principal de recurso acessada pelas empresas do recorte.</p>
+                    </div>
+                    <div class="grafico-acoes" data-export-id="g-investimento">
+                      <button type="button" class="botao-export" data-fmt="png">PNG</button>
+                      <button type="button" class="botao-export" data-fmt="svg">SVG</button>
+                      <button type="button" class="botao-export" data-fmt="csv">CSV</button>
+                    </div>
+                  </div>
+                  <div class="grafico-caixa"><canvas id="g-investimento"></canvas></div>
+                </section>
+              </div>
+
+              <!-- BLOCO 3: PORTE E MODELO DE NEGÓCIO (MESMA LARGURA DOS DEMAIS BLOCOS) -->
+              <div class="painel-humano-grade-2">
+                <section class="painel-humano-bloco">
+                  <div class="painel-humano-cabecalho dash-cabecalho-acoes">
+                    <div>
+                      <h2>Porte por tamanho de equipe</h2>
+                      <p class="muted">Faixa de colaboradores diretos.</p>
+                    </div>
+                    <div class="grafico-acoes" data-export-id="g-time">
+                      <button type="button" class="botao-export" data-fmt="png">PNG</button>
+                      <button type="button" class="botao-export" data-fmt="svg">SVG</button>
+                      <button type="button" class="botao-export" data-fmt="csv">CSV</button>
+                    </div>
+                  </div>
+                  <div class="grafico-caixa grafico-caixa-alta"><canvas id="g-time"></canvas></div>
+                </section>
+
+                <section class="painel-humano-bloco">
+                  <div class="painel-humano-cabecalho dash-cabecalho-acoes">
+                    <div>
+                      <h2>Modelo de negócio</h2>
+                      <p class="muted">Distribuição B2B, B2C, B2B2C e B2G em percentual e quantidade.</p>
+                    </div>
+                    <div class="grafico-acoes" data-export-id="g-publico">
+                      <button type="button" class="botao-export" data-fmt="png">PNG</button>
+                      <button type="button" class="botao-export" data-fmt="svg">SVG</button>
+                      <button type="button" class="botao-export" data-fmt="csv">CSV</button>
+                    </div>
+                  </div>
+                  <div class="grafico-caixa grafico-caixa-alta"><canvas id="g-publico"></canvas></div>
+                </section>
+              </div>
+
+              <!-- BLOCO 3B: SÉRIE HISTÓRICA DE FUNDAÇÃO -->
+              <section class="painel-humano-bloco" style="margin-bottom:20px">
+                <div class="painel-humano-cabecalho dash-cabecalho-acoes">
+                  <div>
+                    <h2>Empresas por ano de fundação</h2>
+                    <p class="muted">Evolução histórica de abertura das startups.</p>
+                  </div>
+                  <div class="grafico-acoes" data-export-id="g-ano">
+                    <button type="button" class="botao-export" data-fmt="png">PNG</button>
+                    <button type="button" class="botao-export" data-fmt="svg">SVG</button>
+                    <button type="button" class="botao-export" data-fmt="csv">CSV</button>
+                  </div>
+                </div>
+                <div class="grafico-caixa"><canvas id="g-ano"></canvas></div>
+              </section>
+
+              <!-- BLOCO 4: TABELA DETALHADA DE STARTUPS -->
+              <section class="painel-humano-bloco" style="margin-bottom:0">
+                <div class="painel-humano-cabecalho"
+                  style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+                  <div>
+                    <h2>Detalhamento das startups</h2>
+                    <p class="muted">Busque por palavra-chave e clique no nome de qualquer coluna para ordenar de forma crescente ou decrescente.</p>
+                  </div>
+                  <div style="min-width:260px;flex:0 1 340px">
+                    <input id="busca-municipio" type="search" placeholder="Buscar startup, cidade, UF, setor ou modelo..."
+                      aria-label="Buscar na tabela de startups">
+                  </div>
+                </div>
+                <div class="matriz-scroll" id="tabela-polos"></div>
+                <div class="paginacao" id="dash-paginacao" style="margin-top:14px"></div>
+              </section>
+            </div>
+
+            <!-- ABA FONTES DE CAPITAL -->
+            <div id="aba-capital" class="dash-aba-painel oculto">
+              <div class="painel-humano-grade-2">
+                <section class="painel-humano-bloco">
+                  <div class="painel-humano-cabecalho dash-cabecalho-acoes">
+                    <div>
+                      <h2>Fontes de capital por estágio</h2>
+                      <p class="muted">CVM FIPs, VCList e instituições de fomento por tese de estágio.</p>
+                    </div>
+                    <div class="grafico-acoes" data-export-id="g-cap-estagio">
+                      <button type="button" class="botao-export" data-fmt="png">PNG</button>
+                      <button type="button" class="botao-export" data-fmt="svg">SVG</button>
+                      <button type="button" class="botao-export" data-fmt="csv">CSV</button>
+                    </div>
+                  </div>
+                  <div class="grafico-caixa grafico-caixa-alta"><canvas id="g-cap-estagio"></canvas></div>
+                </section>
+
+                <section class="painel-humano-bloco">
+                  <div class="painel-humano-cabecalho dash-cabecalho-acoes">
+                    <div>
+                      <h2>Fontes por categoria institucional</h2>
+                      <p class="muted">Distribuição entre fundos (FIP/VC), aceleradoras, ICTs e fomento.</p>
+                    </div>
+                    <div class="grafico-acoes" data-export-id="g-cap-tipo">
+                      <button type="button" class="botao-export" data-fmt="png">PNG</button>
+                      <button type="button" class="botao-export" data-fmt="svg">SVG</button>
+                      <button type="button" class="botao-export" data-fmt="csv">CSV</button>
+                    </div>
+                  </div>
+                  <div class="grafico-caixa grafico-caixa-alta"><canvas id="g-cap-tipo"></canvas></div>
+                </section>
+              </div>
+              <section class="painel-humano-bloco" style="margin-bottom:0">
+                <div class="painel-humano-cabecalho dash-cabecalho-acoes">
+                  <div>
+                    <h2>Setores com maior presença de fontes de capital</h2>
+                    <p class="muted">Foco setorial declarado por fundos, programas e instituições.</p>
+                  </div>
+                  <div class="grafico-acoes" data-export-id="g-cap-setor">
+                    <button type="button" class="botao-export" data-fmt="png">PNG</button>
+                    <button type="button" class="botao-export" data-fmt="svg">SVG</button>
+                    <button type="button" class="botao-export" data-fmt="csv">CSV</button>
+                  </div>
+                </div>
+                <div class="grafico-caixa"><canvas id="g-cap-setor"></canvas></div>
+              </section>
+            </div>
+
+            <!-- ABA EDITAIS -->
+            <div id="aba-editais" class="dash-aba-painel oculto">
+              <div class="painel-humano-grade-2">
+                <section class="painel-humano-bloco">
+                  <div class="painel-humano-cabecalho dash-cabecalho-acoes">
+                    <div>
+                      <h2>Chamadas por situação</h2>
+                      <p class="muted">Segundo a fonte oficial e o prazo informado.</p>
+                    </div>
+                    <div class="grafico-acoes" data-export-id="g-ed-situacao">
+                      <button type="button" class="botao-export" data-fmt="png">PNG</button>
+                      <button type="button" class="botao-export" data-fmt="svg">SVG</button>
+                      <button type="button" class="botao-export" data-fmt="csv">CSV</button>
+                    </div>
+                  </div>
+                  <div class="grafico-caixa grafico-caixa-alta"><canvas id="g-ed-situacao"></canvas></div>
+                </section>
+
+                <section class="painel-humano-bloco">
+                  <div class="painel-humano-cabecalho dash-cabecalho-acoes">
+                    <div>
+                      <h2>Chamadas por fonte oficial</h2>
+                      <p class="muted">FAPESB, Finep, SENAI/CNI, EMBRAPII, InovAtiva e parceiros.</p>
+                    </div>
+                    <div class="grafico-acoes" data-export-id="g-ed-fonte">
+                      <button type="button" class="botao-export" data-fmt="png">PNG</button>
+                      <button type="button" class="botao-export" data-fmt="svg">SVG</button>
+                      <button type="button" class="botao-export" data-fmt="csv">CSV</button>
+                    </div>
+                  </div>
+                  <div class="grafico-caixa grafico-caixa-alta"><canvas id="g-ed-fonte"></canvas></div>
+                </section>
+              </div>
+              <section class="painel-humano-bloco" style="margin-bottom:0">
+                <div class="painel-humano-cabecalho dash-cabecalho-acoes">
+                  <div>
+                    <h2>Chamadas por tema</h2>
+                    <p class="muted">Principais eixos temáticos das oportunidades mapeadas.</p>
+                  </div>
+                  <div class="grafico-acoes" data-export-id="g-ed-tema">
+                    <button type="button" class="botao-export" data-fmt="png">PNG</button>
+                    <button type="button" class="botao-export" data-fmt="svg">SVG</button>
+                    <button type="button" class="botao-export" data-fmt="csv">CSV</button>
+                  </div>
+                </div>
+                <div class="grafico-caixa"><canvas id="g-ed-tema"></canvas></div>
+              </section>
+            </div>
+          </div>
+          <div class="aviso-vidro-premium aviso-vidro-dashboard oculto" id="aviso-dashboard-basico">
+            <div>
+              <strong>🔒 Gráficos e detalhamento disponíveis no Plano Premium</strong>
+              <p class="muted" style="margin:6px 0 12px;font-size:0.88rem">Convidados e usuários do Plano Básico visualizam apenas os indicadores gerais (KPIs) e podem testar os filtros laterais. Acesse com uma conta Premium para desbloquear gráficos, tabela e CSV.</p>
+              <button type="button" class="botao botao-pequeno" id="dash-ativar-premium">Entrar / Conhecer planos</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/chart.umd.js"></script>
+  <script src="js/config.js?v=20261204c"></script>
+  <script src="js/taxonomias.js?v=20261204c"></script>
+  <script src="js/dados-teste.js?v=20261204c"></script>
+  <script src="js/api.js?v=20261204c"></script>
+  <script src="js/layout.js?v=20261204c"></script>
+  <script src="js/pagina-dashboard.js?v=20261204c"></script>
+</body>
+
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar ou Cadastrar</title>
+  <link rel="stylesheet" href="css/estilo.css?v=20261204c">
+</head>
+
+<body>
+  <main id="conteudo" class="secao container" style="max-width:520px">
+    <div class="card">
+      <div style="display:flex;gap:8px;margin-bottom:18px">
+        <button type="button" class="botao botao-pequeno" id="tab-entrar">Entrar</button>
+        <button type="button" class="botao botao-linha botao-pequeno" id="tab-criar">Criar conta</button>
+      </div>
+
+      <form id="form-login">
+        <h1 style="font-size:1.5rem;margin-top:0">Acessar conta</h1>
+        <div class="campo"><label for="l-email">E-mail *</label><input id="l-email" type="email" required
+            autocomplete="email"></div>
+        <div class="campo"><label for="l-senha">Senha *</label><input id="l-senha" type="password" required
+            autocomplete="current-password"></div>
+        <p class="aviso aviso-erro oculto" id="l-erro"></p>
+        <button type="submit" id="btn-entrar-submit" class="botao" style="width:100%">Entrar</button>
+      </form>
+
+      <form id="form-cadastro-usuario" class="oculto">
+        <h1 style="font-size:1.5rem;margin-top:0">Criar conta</h1>
+        <p class="muted" style="font-size:0.88rem">Preencha seus dados abaixo para criar seu acesso ao CIMATEC Connect.</p>
+        <div class="linha-campos">
+          <div class="campo"><label for="c-primeiro-nome">Primeiro nome *</label><input id="c-primeiro-nome" required autocomplete="given-name"></div>
+          <div class="campo"><label for="c-sobrenome">Sobrenome(s) *</label><input id="c-sobrenome" required autocomplete="family-name"></div>
+        </div>
+        <div class="campo"><label for="c-empresa">Empresa / Instituição</label><input id="c-empresa"
+            placeholder="Opcional"></div>
+        <div class="campo"><label for="c-email">E-mail *</label><input id="c-email" type="email" required
+            autocomplete="email"></div>
+        <div class="campo"><label for="c-senha">Senha (mín. 8 caracteres) *</label><input id="c-senha" type="password"
+            minlength="8" required autocomplete="new-password"></div>
+        <div class="campo"><label for="c-confirmar-senha">Confirmar senha *</label><input id="c-confirmar-senha"
+            type="password" minlength="8" required autocomplete="new-password"></div>
+        <div class="campo" style="display:flex;align-items:flex-start;gap:10px">
+          <input id="c-termos" type="checkbox" required style="width:auto;margin-top:4px">
+          <label for="c-termos" style="font-weight:400;margin:0;font-size:0.88rem">
+            Li e concordo com os <a href="sobre.html#termos" target="_blank">Termos de Uso</a> e a <a
+              href="sobre.html#privacidade" target="_blank">Política de Privacidade (LGPD)</a> do CIMATEC Connect.
+          </label>
+        </div>
+        <p class="aviso aviso-erro oculto" id="c-erro"></p>
+        <button type="submit" id="btn-criar-submit" class="botao" style="width:100%">Criar conta</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/config.js?v=20261204c"></script>
+  <script src="js/taxonomias.js?v=20261204c"></script>
+  <script src="js/dados-teste.js?v=20261204c"></script>
+  <script src="js/api.js?v=20261204c"></script>
+  <script src="js/layout.js?v=20261204c"></script>
+  <script>
+    montarLayout("");
+    const tabEntrar = document.getElementById("tab-entrar");
+    const tabCriar = document.getElementById("tab-criar");
+    const formLogin = document.getElementById("form-login");
+    const formCriar = document.getElementById("form-cadastro-usuario");
+
+    function alternar(criar) {
+      formLogin.classList.toggle("oculto", criar);
+      formCriar.classList.toggle("oculto", !criar);
+      tabEntrar.classList.toggle("botao-linha", criar);
+      tabCriar.classList.toggle("botao-linha", !criar);
+    }
+    tabEntrar.addEventListener("click", () => alternar(false));
+    tabCriar.addEventListener("click", () => alternar(true));
+
+    function destinoPosLogin() {
+      const voltar = new URLSearchParams(location.search).get("voltar");
+      return voltar && !/^[a-z]+:\/\//i.test(voltar) ? voltar : "index.html";
+    }
+
+    formLogin.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        formLogin.requestSubmit(document.getElementById("btn-entrar-submit"));
+      }
+    });
+
+    formLogin.addEventListener("submit", async e => {
+      e.preventDefault();
+      const errEl = document.getElementById("l-erro");
+      const btn = document.getElementById("btn-entrar-submit");
+      const textoOrig = btn.textContent;
+      errEl.classList.add("oculto");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-btn" aria-hidden="true"></span> Entrando...';
+      try {
+        await API.entrar(document.getElementById("l-email").value.trim(), {
+          senha: document.getElementById("l-senha").value
+        });
+        location.href = destinoPosLogin();
+      } catch (err) {
+        errEl.textContent = err.message || "Falha ao autenticar.";
+        errEl.classList.remove("oculto");
+        btn.disabled = false;
+        btn.textContent = textoOrig;
+      }
+    });
+
+    formCriar.addEventListener("submit", async e => {
+      e.preventDefault();
+      const errEl = document.getElementById("c-erro");
+      const btn = document.getElementById("btn-criar-submit");
+      const textoOrig = btn.textContent;
+      errEl.classList.add("oculto");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-btn" aria-hidden="true"></span> Criando conta...';
+      try {
+        const primeiroNome = document.getElementById("c-primeiro-nome").value.trim();
+        const sobrenome = document.getElementById("c-sobrenome").value.trim();
+        const senha = document.getElementById("c-senha").value;
+        const confirmarSenha = document.getElementById("c-confirmar-senha").value;
+        if (senha.length < 8) {
+          throw new Error("A senha deve ter no mínimo 8 caracteres.");
+        }
+        if (senha !== confirmarSenha) {
+          throw new Error("A confirmação de senha não confere.");
+        }
+        await API.cadastrarUsuario({
+          nome: `${primeiroNome} ${sobrenome}`.trim(),
+          primeiroNome,
+          sobrenome,
+          empresa: document.getElementById("c-empresa").value.trim(),
+          email: document.getElementById("c-email").value.trim(),
+          senha,
+          aceitouTermos: document.getElementById("c-termos").checked
+        });
+        location.href = destinoPosLogin();
+      } catch (err) {
+        errEl.textContent = err.message || "Erro ao cadastrar conta.";
+        errEl.classList.remove("oculto");
+        btn.disabled = false;
+        btn.textContent = textoOrig;
+      }
+    });
+  </script>
+</body>
+
+</html>

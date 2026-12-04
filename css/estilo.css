@@ -1,0 +1,3430 @@
+/* =============================================================
+   ESTILO OFICIAL SENAI CIMATEC (senaicimatec.com.br)
+   Tipografia unificada em todo o site, animação de entrada ao rolar,
+   filtros retráteis em sanfona e painel de dados de leitura humana.
+   ============================================================= */
+:root {
+  --cimatec-primary-1: #164194;
+  --cimatec-primary-2: #012A5E;
+  --cimatec-primary-3: #018FF7;
+  --cimatec-primary-4: #00FFF9;
+  --cimatec-primary-5: #1A5EA8;
+  --cimatec-primary-6: #002552;
+  --cimatec-primary-11: #69B9FF;
+  --cimatec-gradiente-texto: linear-gradient(90deg, #008ff6 0%, #00efe9 58%);
+  --cimatec-gradiente-botao: linear-gradient(90deg, #008FF6 0%, #0055A0 100%);
+
+  --azul-profundo: #012A5E;
+  --azul-institucional: #164194;
+  --azul-claro: #018FF7;
+  --grafite: #262626;
+  --cinza: #4C5064;
+  --nevoa: #F4F7FB;
+  --linha: #DCE3ED;
+  --branco: #FFFFFF;
+  --ambar: #D19700;
+  --verde-editorial: #198754;
+
+  --cor-primaria: #018FF7;
+  --cor-primaria-escura: #012A5E;
+  --cor-destaque: #00EFE9;
+  --cor-texto: #262626;
+  --cor-texto-suave: #4C5064;
+  --cor-fundo: #FAFAFA;
+  --cor-cartao: #FFFFFF;
+  --cor-borda: #DCE3ED;
+
+  --raio: 8px;
+  --sombra: 0 4px 18px rgba(1, 42, 94, 0.06);
+
+  /* Tipografia padronizada em todo o site (sem fontes monoespaçadas destoantes) */
+  --fonte: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fonte-display: "Montserrat", "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --fonte-titulo: "Montserrat", "Poppins", "Helvetica Neue", Arial, sans-serif;
+  --fonte-mono: var(--fonte);
+}
+
+[data-tema="nei"] {
+  --azul-profundo: #002B5C;
+  --azul-institucional: #0057A8;
+  --azul-claro: #00A3E0;
+  --grafite: #14181F;
+  --cinza: #5A6472;
+  --nevoa: #F3F6FA;
+  --linha: #D6DEE8;
+  --cor-primaria: #0057A8;
+  --cor-primaria-escura: #002B5C;
+  --cor-fundo: #FAFBFD;
+  --raio: 2px;
+  --sombra: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  line-height: 1.58;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--azul-institucional);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--cimatec-primary-3);
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fonte-titulo);
+  line-height: 1.22;
+  margin: 0 0 .45em;
+  color: var(--azul-profundo);
+}
+
+h1 {
+  font-size: clamp(1.7rem, 3.1vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  width: min(1280px, 94%);
+  margin: 0 auto;
+}
+
+.muted {
+  color: var(--cor-texto-suave);
+}
+
+.secao {
+  padding: 52px 0;
+}
+
+.secao-borda {
+  border-top: 1px solid var(--cor-borda);
+}
+
+.secao-nevoa {
+  background: var(--nevoa);
+  border-top: 1px solid var(--cor-borda);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.secao-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+
+/* =============================================================
+   ANIMAÇÃO BEM VISÍVEL DOS CARDS SURGINDO AO DESLIZAR A TELA
+   Dispara quando o card já subiu cerca de 22% na tela (rootMargin -22%)
+   ============================================================= */
+.revelar-scroll {
+  opacity: 0;
+  transform: translateY(56px) scale(0.92);
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+  transition-delay: var(--atraso-anim, 0ms);
+  will-change: opacity, transform;
+}
+
+.revelar-scroll.visivel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revelar-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Títulos em dois tons padrão senaicimatec.com.br */
+.titulo-cimatec-bloco h2 {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  color: var(--cimatec-primary-2);
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.titulo-cimatec-bloco h2 span {
+  background-image: linear-gradient(90deg, #018FF7 0%, #00C4E0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.titulo-cimatec-claro h2 {
+  color: #FFFFFF;
+}
+
+.titulo-cimatec-claro h2 span {
+  background-image: var(--cimatec-gradiente-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.rotulo-secao {
+  font-family: var(--fonte-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cimatec-primary-3);
+  font-weight: 700;
+  margin: 0 0 8px;
+  padding-left: 10px;
+  border-left: 3px solid #00EFE9;
+  display: block;
+}
+
+.pular {
+  position: absolute;
+  left: -999px;
+}
+
+.pular:focus {
+  left: 12px;
+  top: 12px;
+  background: #fff;
+  padding: 8px 12px;
+  z-index: 100;
+  border: 1px solid var(--cor-primaria);
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* =============================================================
+   BOTÕES NO PADRÃO SENAICIMATEC.COM.BR
+   ============================================================= */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--cimatec-primary-3);
+  color: #fff;
+  border: 1px solid var(--cimatec-primary-3);
+  padding: 10px 20px;
+  border-radius: 3px;
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all .2s ease-in-out;
+}
+
+.botao:hover {
+  background: var(--cimatec-gradiente-botao);
+  border-color: #0055A0;
+  text-decoration: none;
+  color: #fff;
+}
+
+.botao-cimatec-clip {
+  background: var(--cimatec-primary-3);
+  color: #fff;
+  border: 0;
+  padding: 12px 26px 12px 20px;
+  -webkit-clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
+}
+
+.botao-cimatec-clip:hover {
+  background: #00EFE9;
+  color: var(--cimatec-primary-2);
+}
+
+.botao-cimatec-azul {
+  background: var(--cimatec-primary-2);
+  border-color: var(--cimatec-primary-2);
+  color: #fff;
+}
+
+.botao-cimatec-azul:hover {
+  background: var(--cimatec-primary-3);
+  border-color: var(--cimatec-primary-3);
+  color: #fff;
+}
+
+.botao-linha {
+  background: transparent;
+  color: var(--cimatec-primary-2);
+  border-color: var(--cimatec-primary-2);
+}
+
+.botao-linha:hover {
+  background: var(--cimatec-primary-2);
+  color: #fff;
+  border-color: var(--cimatec-primary-2);
+}
+
+.botao-pequeno {
+  padding: 7px 13px;
+  font-size: 0.78rem;
+}
+
+.botao-perigo {
+  background: #dc3545;
+  border-color: #dc3545;
+}
+
+.botao:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* =============================================================
+   CABEÇALHO DUPLO PADRÃO SENAICIMATEC.COM.BR
+   ============================================================= */
+.cabecalho {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E9F0;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  box-shadow: 0 2px 12px rgba(1, 42, 94, 0.05);
+}
+
+.cimatec-topbar {
+  background: var(--cimatec-primary-1);
+  color: #FFFFFF;
+  padding: 8px 0;
+  font-family: var(--fonte-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+[data-tema="nei"] .cimatec-topbar {
+  background: #0F1218;
+}
+
+.cimatec-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cimatec-topbar-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.cimatec-topbar-links a {
+  color: #FFFFFF;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color .15s ease;
+}
+
+.cimatec-topbar-links a:hover {
+  color: var(--cimatec-primary-4);
+  text-decoration: none;
+}
+
+.topbar-tag-nei {
+  color: #8AF1FF;
+  font-family: var(--fonte-display);
+  font-weight: 600;
+  padding-left: 14px;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.cimatec-topbar-direita {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.botao-comparar-tema {
+  background: rgba(0, 255, 249, 0.14);
+  color: #FFFFFF;
+  border: 1px solid #00EFE9;
+  border-radius: 99px;
+  padding: 3px 12px;
+  font-family: var(--fonte);
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+
+.botao-comparar-tema:hover {
+  background: #00EFE9;
+  color: #012A5E;
+}
+
+.botao-comparar-tema small {
+  opacity: 0.85;
+}
+
+.cabecalho-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  gap: 20px;
+  width: 96% !important;
+  max-width: 1460px !important;
+}
+
+.marca-bloco {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.logo-cimatec-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo-cimatec-img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+[data-tema="nei"] .logo-cimatec-wrap,
+[data-tema="nei"] .marca-divisor {
+  display: none;
+}
+
+.marca-divisor {
+  width: 1px;
+  height: 34px;
+  background: #D6DEE8;
+  display: inline-block;
+}
+
+/* CORREÇÃO DO ESPAÇAMENTO ENTRE A BARRA AZUL VERTICAL E "RADAR DE STARTUPS" */
+.logo,
+.rodape a.logo,
+.rodape .rodape-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  color: var(--cimatec-primary-2);
+  text-decoration: none;
+  margin: 0;
+}
+
+.logo:hover,
+.rodape a.logo:hover {
+  text-decoration: none;
+}
+
+.logo-barra {
+  width: 4px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #00EFE9 0%, #018FF7 100%);
+  display: inline-block;
+}
+
+.logo-texto-bloco {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.logo-titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: 1.04rem;
+  color: var(--cimatec-primary-2);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.logo-sub {
+  font-family: var(--fonte-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--cimatec-primary-3);
+  font-weight: 700;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--fonte-display);
+  font-size: 0.82rem;
+  flex-wrap: nowrap;
+}
+
+.menu a,
+.menu .botao,
+.menu .selo-acesso-topo {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.seletor-plano-topo {
+  display: none !important;
+}
+
+.menu a:not(.botao) {
+  color: #262626;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 6px 0;
+  border-bottom: 3px solid transparent;
+  transition: color .15s ease, border-color .15s ease;
+}
+
+.menu a:not(.botao):hover {
+  color: var(--cimatec-primary-1);
+  border-bottom-color: var(--cimatec-primary-3);
+  text-decoration: none;
+}
+
+.menu a.ativo:not(.botao) {
+  color: var(--cimatec-primary-2);
+  border-bottom-color: var(--cimatec-primary-3);
+}
+
+.menu-botao {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: var(--cimatec-primary-2);
+}
+
+@media (max-width: 1180px) {
+
+  .cimatec-topbar-sec,
+  .topbar-tag-nei {
+    display: none;
+  }
+
+  .menu-botao {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px 4%;
+    border-bottom: 2px solid var(--cimatec-primary-2);
+    gap: 12px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .menu-aberto .menu {
+    display: flex;
+  }
+}
+
+/* =============================================================
+   HERO PRINCIPAL E BANNER INTERNO PADRÃO SENAICIMATEC.COM.BR
+   ============================================================= */
+.hero {
+  background-color: var(--cimatec-primary-2);
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(1, 143, 247, 0.25) 0%, transparent 45%),
+    url("https://senaicimatec.com.br/wp-content/themes/senai-cimatec/dist/img/bg-decoration-1.png");
+  background-repeat: no-repeat;
+  background-position: center, right -80px center;
+  background-size: cover, 420px auto;
+  color: #fff;
+  padding: 68px 0 64px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 4px solid #018FF7;
+}
+
+.hero-poligono-fundo {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-poligono-fundo::before {
+  content: "";
+  position: absolute;
+  right: 12%;
+  bottom: 0;
+  width: 240px;
+  height: 90px;
+  background: #00EFE9;
+  opacity: 0.22;
+  -webkit-clip-path: polygon(0 100%, 32% 0, 42% 0, 100% 100%);
+  clip-path: polygon(0 100%, 32% 0, 42% 0, 100% 100%);
+}
+
+.hero-poligono-fundo::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 280px;
+  height: 150px;
+  background: #018FF7;
+  opacity: 0.25;
+  -webkit-clip-path: polygon(18% 100%, 100% 0, 100% 100%);
+  clip-path: polygon(18% 100%, 100% 0, 100% 100%);
+}
+
+[data-tema="nei"] .hero-poligono-fundo {
+  display: none;
+}
+
+.hero-cimatec-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 980px) {
+  .hero-cimatec-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hero-eyebrow {
+  font-family: var(--fonte-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #69B9FF;
+  background: rgba(1, 143, 247, 0.16);
+  border: 1px solid rgba(105, 185, 255, 0.35);
+  padding: 4px 12px;
+  border-radius: 4px;
+  margin: 0 0 16px;
+  display: inline-block;
+}
+
+.hero h1 {
+  color: #fff;
+  margin-bottom: 18px;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.hero h1 span {
+  background-image: var(--cimatec-gradiente-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  font-size: 0.72em;
+  letter-spacing: 0.04em;
+}
+
+.hero h1 strong {
+  font-weight: 800;
+  display: block;
+}
+
+.hero p {
+  font-size: 1.06rem;
+  color: rgba(255, 255, 255, .88);
+  max-width: 58ch;
+  margin: 0;
+}
+
+.hero-acoes {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.hero .botao-linha {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .65);
+}
+
+.hero .botao-linha:hover {
+  background: rgba(255, 255, 255, .15);
+  color: #fff;
+  border-color: #fff;
+}
+
+.cimatec-hero-interna {
+  background: var(--cimatec-primary-2);
+  color: #fff;
+  padding: 18px 0;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 3px solid #018FF7;
+}
+
+[data-tema="nei"] .cimatec-hero-interna {
+  display: none;
+}
+
+.cimatec-hero-interna-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.cimatec-breadcrumbs {
+  font-family: var(--fonte-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #69B9FF;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cimatec-breadcrumbs a {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.cimatec-breadcrumbs a:hover {
+  color: #00EFE9;
+}
+
+.cimatec-hero-interna-Poligono {
+  position: absolute;
+  right: 0;
+  top: -20px;
+  bottom: -20px;
+  width: 260px;
+  background: linear-gradient(90deg, rgba(1, 143, 247, 0.25) 0%, rgba(0, 239, 233, 0.35) 100%);
+  -webkit-clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Indicadores da Home */
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.indicador {
+  background: rgba(0, 37, 82, 0.78);
+  border: 1px solid rgba(243, 243, 243, 0.45);
+  border-radius: 14px;
+  padding: 18px 20px;
+  backdrop-filter: blur(6px);
+}
+
+.indicador strong {
+  display: block;
+  font-family: var(--fonte-display);
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1.05;
+  background-image: var(--cimatec-gradiente-texto);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+}
+
+.indicador span {
+  font-family: var(--fonte-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ECECEC;
+  display: block;
+}
+
+/* Ticker de movimentações */
+.ticker {
+  background: var(--cimatec-primary-6);
+  color: #D0DEEF;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.86rem;
+  font-family: var(--fonte);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  display: flex;
+  flex-direction: column;
+}
+
+.ticker-rotulo {
+  display: block;
+  width: 100%;
+  background: var(--cimatec-primary-3);
+  color: #fff;
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.74rem;
+  padding: 7px 3%;
+  position: relative;
+  z-index: 2;
+}
+
+.ticker-faixa {
+  display: inline-block;
+  width: max-content;
+  animation: correr 45s linear infinite;
+  padding: 9px 0 9px 24px;
+}
+
+.ticker-faixa a {
+  color: #fff;
+  margin-right: 32px;
+  font-weight: 600;
+}
+
+.ticker-faixa a .muted {
+  color: #8AF1FF;
+  font-weight: 400;
+}
+
+@keyframes correr {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-faixa {
+    animation: none;
+  }
+}
+
+/* Seção escura de soluções tecnológicas da Home */
+.secao-cimatec-escura {
+  background-color: var(--cimatec-primary-2);
+  background-image: url("https://senaicimatec.com.br/wp-content/themes/senai-cimatec/dist/img/bg-decoration-1.png");
+  background-repeat: no-repeat;
+  background-position: left -120px top -40px;
+  background-size: 380px auto;
+  color: #FFFFFF;
+  position: relative;
+}
+
+.pilares-editorial {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 920px) {
+  .pilares-editorial {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pilar-cimatec-card {
+  background: var(--cimatec-primary-6);
+  border: 1px solid rgba(105, 185, 255, 0.25);
+  border-radius: 14px;
+  padding: 26px 24px;
+  color: #FFFFFF;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pilar-cimatec-card:hover {
+  text-decoration: none;
+  color: #FFFFFF;
+  border-color: #00EFE9;
+  background: #03316B;
+  transform: translateY(-3px);
+}
+
+.pilar-cimatec-card h3 {
+  color: #FFFFFF;
+  font-size: 1.18rem;
+  margin-bottom: 10px;
+}
+
+.pilar-cimatec-card p {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.93rem;
+  margin: 0 0 16px;
+}
+
+.pilar-num {
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: 0.74rem;
+  color: #00EFE9;
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.pilar-link {
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  color: #8AF1FF;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.pilar-seta-diagonal {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  transition: transform .2s ease;
+}
+
+.pilar-cimatec-card:hover .pilar-seta-diagonal {
+  transform: translate(3px, -3px);
+}
+
+/* =============================================================
+   CARDS QUADRADOS MAIORES EM TODAS AS TELAS
+   (Início, Explorar, Oportunidades, Organizações e Perfil)
+   ============================================================= */
+.grade-cards-quadrados {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 22px;
+}
+
+.card-quadrado {
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-top: 4px solid var(--cimatec-primary-2);
+  border-radius: var(--raio);
+  padding: 22px;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 300px;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  text-decoration: none;
+}
+
+.card-quadrado:hover {
+  text-decoration: none;
+  border-color: var(--cimatec-primary-3);
+  border-top-color: var(--cimatec-primary-3);
+  box-shadow: 0 12px 30px rgba(1, 42, 94, 0.14);
+}
+
+.card-quadrado-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.card-quadrado-topo .avatar {
+  width: 46px;
+  height: 46px;
+  font-size: 0.98rem;
+}
+
+.card-quadrado-topo .selo,
+.card-quadrado-topo .tag {
+  font-size: 0.72rem;
+  padding: 4px 10px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-quadrado-corpo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card-quadrado-corpo h3 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  color: var(--cimatec-primary-2);
+  line-height: 1.3;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-quadrado-local {
+  margin: 0 0 10px;
+  font-size: 0.84rem;
+  color: var(--cinza);
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.card-quadrado-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--cor-texto);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-quadrado-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #EEF2F7;
+  min-width: 0;
+}
+
+.card-quadrado-rodape .tag {
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .grade-cards-quadrados {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    gap: 16px;
+  }
+
+  .card-quadrado {
+    min-height: 240px;
+  }
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.lista-editorial {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-diretorio,
+.card {
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-left: 4px solid var(--cimatec-primary-2);
+  border-radius: var(--raio);
+  padding: 20px 22px;
+  color: inherit;
+  display: block;
+  box-shadow: var(--sombra);
+}
+
+a.item-diretorio:hover,
+a.card:hover,
+.card-clicavel:hover {
+  text-decoration: none;
+  border-color: var(--cimatec-primary-3);
+  border-left-color: var(--cimatec-primary-3);
+  box-shadow: 0 8px 24px rgba(1, 42, 94, 0.11);
+}
+
+.card-clicavel {
+  cursor: pointer;
+  position: relative;
+}
+
+.card-clicavel:focus-visible {
+  outline: 2px solid var(--cimatec-primary-3);
+  outline-offset: 2px;
+}
+
+.item-diretorio-topo,
+.card-topo {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.item-diretorio-titulo {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-diretorio-linha1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.item-diretorio-linha1 h3,
+.card-topo h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--cimatec-primary-2);
+}
+
+.item-meta-local {
+  margin: 3px 0 0;
+  font-family: var(--fonte);
+  font-size: 0.84rem;
+  color: var(--cinza);
+}
+
+.meta-cnpj {
+  color: var(--grafite);
+  font-weight: 600;
+}
+
+.item-diretorio-desc,
+.card-desc {
+  color: var(--cor-texto);
+  font-size: 0.95rem;
+  margin: 10px 0 12px;
+  line-height: 1.55;
+}
+
+.item-diretorio-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  background: #E7F3FF;
+  color: var(--cimatec-primary-2);
+  font-family: var(--fonte);
+  font-size: 0.78rem;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-weight: 700;
+  border: 1px solid #BFE0FF;
+}
+
+.tag-suave {
+  background: var(--nevoa);
+  color: var(--cor-texto-suave);
+  border-color: var(--cor-borda);
+  font-weight: 600;
+}
+
+.tag-marco {
+  background: #E3F9F6;
+  color: #00665E;
+  border-color: #9EE6DF;
+}
+
+/* Selos de Maturidade Cadastral (Startup Mapeada, Qualificada, Homologada) */
+.selo {
+  font-family: var(--fonte-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.selo-essencial,
+.selo-bronze {
+  background: #F0F3F7;
+  color: #434C59;
+  border-color: #CFD7E3;
+}
+
+.selo-qualificado,
+.selo-prata {
+  background: #E5F3FF;
+  color: var(--cimatec-primary-1);
+  border-color: #99D1FF;
+}
+
+.selo-verificado,
+.selo-ouro {
+  background: linear-gradient(90deg, #012A5E 0%, #164194 100%);
+  color: #00FFF9;
+  border-color: #018FF7;
+}
+
+/* Monograma */
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.avatar.grande {
+  width: 72px;
+  height: 72px;
+  font-size: 1.5rem;
+  border-radius: 12px;
+}
+
+.avatar-cor0 {
+  background: #012A5E;
+}
+
+.avatar-cor1 {
+  background: #164194;
+}
+
+.avatar-cor2 {
+  background: #018FF7;
+}
+
+.avatar-cor3 {
+  background: #0055A0;
+}
+
+.avatar-cor4 {
+  background: #194E7D;
+}
+
+.avatar-cor5 {
+  background: #003980;
+}
+
+/* Tabela de Selos de Maturidade */
+.tabela-planos {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--branco);
+  border: 1px solid var(--cor-borda);
+  border-top: 4px solid var(--cimatec-primary-2);
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.tabela-planos th,
+.tabela-planos td {
+  text-align: left;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--cor-borda);
+  vertical-align: top;
+}
+
+.tabela-planos th {
+  font-family: var(--fonte-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  background: var(--cimatec-primary-2);
+}
+
+.plano-codigo {
+  font-family: var(--fonte);
+  font-size: 0.78rem;
+  color: var(--cimatec-primary-3);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 5px;
+}
+
+@media (max-width: 760px) {
+  .tabela-planos thead {
+    display: none;
+  }
+
+  .tabela-planos,
+  .tabela-planos tbody,
+  .tabela-planos tr,
+  .tabela-planos td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabela-planos tr {
+    border-bottom: 2px solid var(--cor-borda);
+    padding: 8px 0;
+  }
+
+  .tabela-planos td {
+    border-bottom: 0;
+    padding: 8px 14px;
+  }
+}
+
+/* Formulários e campos */
+label {
+  font-family: var(--fonte);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--cimatec-primary-2);
+  display: block;
+  margin-bottom: 5px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.93rem;
+  background: #fff;
+  color: var(--grafite);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid rgba(1, 143, 247, .25);
+  border-color: var(--cimatec-primary-3);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.campo {
+  margin-bottom: 16px;
+}
+
+.campo small {
+  color: var(--cor-texto-suave);
+  font-size: 0.82rem;
+}
+
+.linha-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .linha-campos {
+    grid-template-columns: 1fr;
+  }
+}
+
+.checkbox {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-family: var(--fonte);
+  font-weight: 400;
+  font-size: 0.92rem;
+}
+
+.checkbox input {
+  width: auto;
+  margin-top: 4px;
+}
+
+.opcoes-check {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 6px;
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+  background: var(--branco);
+  padding: 18px;
+  border: 1px solid var(--cor-borda);
+  border-top: 3px solid var(--cimatec-primary-2);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+.filtros .busca {
+  grid-column: span 4;
+}
+
+@media (max-width: 900px) {
+  .filtros {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filtros .busca {
+    grid-column: span 2;
+  }
+}
+
+/* =============================================================
+   EXPLORAR: FILTROS RETRÁTEIS (ACORDEÃO / SANFONA) À ESQUERDA
+   ============================================================= */
+.explorar-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.painel-filtros {
+  background: var(--branco);
+  border: 1px solid var(--cor-borda);
+  border-top: 4px solid var(--cimatec-primary-2);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 16px 18px;
+  position: sticky;
+  top: 90px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+}
+
+.painel-filtros-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.painel-filtros-topo-empilhado {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.painel-filtros-topo-acoes {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.painel-filtros-topo-acoes .botao {
+  flex: 1 1 0;
+  justify-content: center;
+  text-align: center;
+}
+
+.painel-filtros-topo h2 {
+  font-size: 0.98rem;
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  color: var(--cimatec-primary-2);
+}
+
+.grupo-filtro-divisor {
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cimatec-primary-3);
+  margin: 14px 0 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+/* Acordeão de cada filtro */
+details.filtro-acordeao {
+  border-bottom: 1px solid #EEF2F7;
+  padding: 2px 0;
+}
+
+details.filtro-acordeao:last-of-type {
+  border-bottom: 0;
+}
+
+summary.filtro-acordeao-titulo {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 2px;
+  cursor: pointer;
+  font-family: var(--fonte);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--cimatec-primary-2);
+  user-select: none;
+  transition: color .15s ease;
+}
+
+summary.filtro-acordeao-titulo::-webkit-details-marker {
+  display: none;
+}
+
+summary.filtro-acordeao-titulo:hover {
+  color: var(--cimatec-primary-3);
+}
+
+summary.filtro-acordeao-titulo::after {
+  content: "+";
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--cinza);
+  line-height: 1;
+  margin-left: 8px;
+}
+
+details.filtro-acordeao[open]>summary.filtro-acordeao-titulo::after {
+  content: "−";
+  color: var(--cimatec-primary-3);
+}
+
+details.filtro-acordeao.filtro-ativo>summary.filtro-acordeao-titulo span::after {
+  content: " ●";
+  color: var(--cimatec-primary-3);
+  font-size: 0.75rem;
+}
+
+.filtro-acordeao-corpo {
+  padding: 2px 0 10px;
+}
+
+@media (max-width: 960px) {
+  .explorar-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .painel-filtros {
+    position: static;
+    max-height: none;
+  }
+}
+
+/* Barra de resultados e paginação com a fonte padrão do site */
+.barra-resultados {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--sombra);
+}
+
+.barra-resultados-esq {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.barra-resultados-dir {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.texto-paginacao-padrao {
+  font-family: var(--fonte);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cinza);
+}
+
+.seletor-pagina {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--fonte);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cinza);
+}
+
+.seletor-pagina label {
+  font-family: var(--fonte);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cinza);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.seletor-pagina select {
+  width: auto;
+  padding: 6px 12px;
+  font-family: var(--fonte);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.buscas-salvas-painel {
+  background: #EAF4FF;
+  border: 1px solid #BFE0FF;
+  border-left: 4px solid var(--cimatec-primary-3);
+  border-radius: var(--raio);
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+
+.buscas-salvas-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.busca-salva-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-family: var(--fonte);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.busca-salva-chip button {
+  background: none;
+  border: 0;
+  color: var(--cinza);
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 0.9rem;
+}
+
+.busca-salva-chip button:hover {
+  color: #b72828;
+}
+
+#mapa,
+#mapa-dash {
+  height: 360px;
+  border-radius: var(--raio);
+  border: 1px solid var(--cor-borda);
+  margin-bottom: 16px;
+  background: #e8ecf4;
+  box-shadow: var(--sombra);
+}
+
+#mapa-dash {
+  margin-bottom: 0;
+}
+
+.paginacao {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cor-borda);
+  flex-wrap: wrap;
+}
+
+.paginacao-botoes {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.paginacao button {
+  min-width: 30px;
+  height: 30px;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.paginacao .botao-pag-icone {
+  min-width: 30px;
+  width: 30px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+}
+
+/* Perfil da startup */
+.perfil-topo {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--branco);
+  border: 1px solid var(--cor-borda);
+  border-top: 4px solid var(--cimatec-primary-2);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 24px;
+}
+
+.perfil-grade {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+@media (max-width: 860px) {
+  .perfil-grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dados-lista {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.dados-lista dt {
+  font-family: var(--fonte);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cinza);
+  font-weight: 700;
+}
+
+.dados-lista dd {
+  margin: 3px 0 0;
+  font-weight: 700;
+  color: var(--cimatec-primary-2);
+}
+
+/* =============================================================
+   PAINEL DE DADOS (DASHBOARD COM LÓGICA HUMANA / RELATÓRIO TÉCNICO)
+   ============================================================= */
+.resumo-humano-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.kpi-humano {
+  background: var(--branco);
+  border: 1px solid var(--cor-borda);
+  border-top: 3px solid var(--cimatec-primary-2);
+  border-radius: var(--raio);
+  padding: 20px 22px;
+  box-shadow: var(--sombra);
+}
+
+.kpi-humano-rotulo {
+  display: block;
+  font-family: var(--fonte);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cinza);
+  margin-bottom: 4px;
+}
+
+.kpi-humano-valor {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--cimatec-primary-2);
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.kpi-humano-nota {
+  display: block;
+  font-family: var(--fonte);
+  font-size: 0.86rem;
+  color: var(--cinza);
+}
+
+@media (max-width: 820px) {
+  .resumo-humano-kpis {
+    grid-template-columns: 1fr;
+  }
+}
+
+.painel-humano-grade-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.painel-humano-grade-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 960px) {
+
+  .painel-humano-grade-2,
+  .painel-humano-grade-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.painel-humano-bloco {
+  background: var(--branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 22px 24px;
+  box-shadow: var(--sombra);
+}
+
+.painel-humano-cabecalho {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #EEF2F7;
+}
+
+.painel-humano-cabecalho h2 {
+  font-family: var(--fonte-titulo);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--cimatec-primary-2);
+  margin: 0 0 4px;
+  text-transform: none;
+}
+
+.painel-humano-cabecalho p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.matriz-scroll {
+  overflow-x: auto;
+}
+
+.tabela-dados {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--fonte);
+  font-size: 0.9rem;
+}
+
+.tabela-dados th,
+.tabela-dados td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--cor-borda);
+  text-align: left;
+}
+
+.tabela-dados th {
+  background: var(--nevoa);
+  font-family: var(--fonte);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cimatec-primary-2);
+  border-bottom: 2px solid var(--cor-borda);
+}
+
+.tabela-dados tr:hover td {
+  background: #F4F8FD;
+}
+
+.grafico-caixa {
+  position: relative;
+  height: 250px;
+}
+
+.grafico-caixa-alta {
+  height: 310px;
+}
+
+/* Cadastro em etapas */
+.etapas {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.etapa {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px 12px;
+  border-radius: var(--raio);
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  font-size: .85rem;
+}
+
+.etapa strong {
+  display: block;
+  font-family: var(--fonte-display);
+}
+
+.etapa.atual {
+  border-color: var(--cimatec-primary-3);
+  border-top: 3px solid var(--cimatec-primary-3);
+  background: #F0F7FF;
+}
+
+.etapa.feita {
+  border-color: var(--verde-editorial);
+}
+
+.barra {
+  height: 8px;
+  background: #e3e6ee;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.barra div {
+  height: 100%;
+  background: var(--cimatec-gradiente-botao);
+  transition: width .3s;
+}
+
+.cadastro-grade {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .cadastro-grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+.navegacao-etapas {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* Avisos e Estados Vazios */
+.aviso {
+  padding: 12px 16px;
+  border-radius: var(--raio);
+  background: #FFF8EB;
+  border: 1px solid #E6C88A;
+  margin-bottom: 16px;
+  font-size: 0.92rem;
+}
+
+.aviso-ok {
+  background: #E9F7F1;
+  border-color: #9AD5BE;
+}
+
+.vazio {
+  text-align: center;
+  padding: 40px;
+  color: var(--cor-texto-suave);
+  background: var(--branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+/* Janela (Modal de Detalhes) */
+.janela-fundo {
+  position: fixed;
+  inset: 0;
+  background: rgba(1, 25, 56, .68);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  z-index: 2000;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.janela {
+  background: #fff;
+  border-radius: var(--raio);
+  border-top: 5px solid var(--cimatec-primary-3);
+  padding: 26px 28px;
+  width: min(680px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(1, 42, 94, .32);
+}
+
+.janela-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--cor-borda);
+  margin-bottom: 18px;
+}
+
+.janela-fechar {
+  background: var(--nevoa);
+  border: 1px solid var(--cor-borda);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--cimatec-primary-2);
+}
+
+.janela-fechar:hover {
+  background: var(--cimatec-primary-2);
+  color: #fff;
+}
+
+.janela-secao {
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.janela-secao:last-of-type {
+  border-bottom: 0;
+}
+
+.janela-rotulo {
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cimatec-primary-3);
+  margin-bottom: 4px;
+  display: block;
+}
+
+/* =============================================================
+   RODAPÉ ENXUTO (SEM REPETIÇÃO DOS BOTÕES DA NAVBAR)
+   ============================================================= */
+.rodape {
+  background: var(--cimatec-primary-1);
+  color: rgba(255, 255, 255, .9);
+  margin-top: 64px;
+  font-family: var(--fonte);
+  font-size: 0.94rem;
+}
+
+.rodape .logo-titulo {
+  color: #fff;
+}
+
+.rodape-institucional-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding: 34px 0 28px;
+}
+
+.rodape-links-institucionais {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.rodape-links-institucionais a {
+  color: rgba(255, 255, 255, .9);
+  font-family: var(--fonte);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rodape-links-institucionais a:hover {
+  color: #00EFE9;
+  text-decoration: none;
+}
+
+.rodape .muted {
+  color: rgba(255, 255, 255, .82);
+  font-family: var(--fonte);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.rodape-nei {
+  border-top: 0;
+  padding: 12px 0 24px;
+  background: transparent;
+  font-family: var(--fonte);
+}
+
+[data-tema="nei"] .rodape {
+  background: #14181F;
+}
+
+[data-tema="nei"] .rodape-nei {
+  background: transparent;
+}
+
+.rodape-nei-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rodape-nei-mini {
+  font-family: var(--fonte);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .76);
+  margin: 0;
+}
+
+.rodape-nei-mini strong {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.rodape-redes {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rodape-redes a {
+  display: grid !important;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: 0 !important;
+  background: var(--cimatec-primary-2);
+  color: #fff;
+  border-radius: 4px;
+  transition: background .15s ease;
+}
+
+.rodape-redes a:hover {
+  background: #018FF7;
+  color: #fff;
+}
+
+.rodape-redes svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.rodape-legal {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rodape-legais {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-family: var(--fonte);
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+
+.rodape-legais a {
+  display: inline !important;
+  margin: 0 !important;
+  color: rgba(255, 255, 255, .82);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, .3);
+  padding-bottom: 1px;
+}
+
+.rodape-legais a:hover {
+  color: #00EFE9;
+  border-bottom-color: #00EFE9;
+}
+
+
+/* =============================================================
+   ATUALIZAÇÕES: LOGO CIMATEC CONNECT, PLANOS, TAGS, ACORDEÃO E VIDRO EMBAÇADO
+   ============================================================= */
+
+.logo-cimatec-img {
+  max-height: 50px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  display: block;
+}
+
+.seletor-plano-topo {
+  display: inline-flex;
+  align-items: center;
+  background: #F1F4F9;
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.plano-btn {
+  border: 0;
+  background: transparent;
+  color: var(--cor-suave);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+
+.plano-btn.ativo {
+  background: #164194;
+  color: #FFFFFF;
+}
+
+/* Logo da empresa no card */
+.avatar-logo-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--cor-borda);
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.avatar-logo-wrap.grande {
+  width: 64px;
+  height: 64px;
+  padding: 6px;
+}
+
+.avatar-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Título com diferenciais (CIMATEC e Shark Tank) ao lado do nome */
+.card-titulo-linha {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.card-titulo-linha h3 {
+  margin: 0;
+}
+
+.badges-diferenciais {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.badge-diferencial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+  border: 1px solid transparent;
+  vertical-align: middle;
+}
+
+.badge-sigla {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  letter-spacing: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.badge-cimatec {
+  background: #E8F1FD;
+  color: #164194;
+  border-color: #B4D2F7;
+}
+
+.badge-sharktank {
+  background: #FEF3C7;
+  color: #92400E;
+  border-color: #FCD34D;
+}
+
+/* Cores das tags nos cards */
+.tag-cinza {
+  background: #ECEFF4 !important;
+  color: #475569 !important;
+  border: 1px solid #DCE1E8;
+}
+
+/* Cores distintas por Modelo de Negócio */
+.tag-modelo-saas {
+  background: #DBEAFE !important;
+  color: #1E40AF !important;
+}
+
+.tag-modelo-freemium {
+  background: #DCFCE7 !important;
+  color: #166534 !important;
+}
+
+.tag-modelo-marketplace {
+  background: #EDE9FE !important;
+  color: #5B21B6 !important;
+}
+
+.tag-modelo-assinatura {
+  background: #E0F2FE !important;
+  color: #075985 !important;
+}
+
+.tag-modelo-transacao {
+  background: #FEF3C7 !important;
+  color: #92400E !important;
+}
+
+.tag-modelo-venda-direta {
+  background: #FFE4E6 !important;
+  color: #9F1239 !important;
+}
+
+.tag-modelo-licenciamento {
+  background: #F3E8FF !important;
+  color: #6B21A8 !important;
+}
+
+.tag-modelo-api {
+  background: #CCFBF1 !important;
+  color: #115E59 !important;
+}
+
+.tag-modelo-hardware {
+  background: #FFEDD5 !important;
+  color: #9A3412 !important;
+}
+
+.tag-modelo-dados {
+  background: #E0E7FF !important;
+  color: #3730A3 !important;
+}
+
+.tag-modelo-outro {
+  background: #F1F5F9 !important;
+  color: #334155 !important;
+}
+
+/* Cores distintas por Estágio de Maturidade */
+.tag-estagio-escala {
+  background: #D1FAE5 !important;
+  color: #065F46 !important;
+}
+
+.tag-estagio-tracao {
+  background: #E0F2FE !important;
+  color: #0369A1 !important;
+}
+
+.tag-estagio-operacao {
+  background: #F3E8FF !important;
+  color: #6B21A8 !important;
+}
+
+.tag-estagio-validacao {
+  background: #FEF9C3 !important;
+  color: #854D0E !important;
+}
+
+.tag-estagio-ideacao {
+  background: #FCE7F3 !important;
+  color: #9D174D !important;
+}
+
+/* Categorias retráteis no painel de filtros com + e - */
+.filtro-categoria-acordeao {
+  border-top: 1px solid var(--cor-borda);
+  margin-top: 6px;
+}
+
+.filtro-categoria-titulo {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 2px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #164194;
+  user-select: none;
+}
+
+.filtro-categoria-titulo::-webkit-details-marker {
+  display: none;
+}
+
+.filtro-categoria-titulo::after {
+  content: "+";
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #164194;
+}
+
+.filtro-categoria-acordeao[open]>.filtro-categoria-titulo::after {
+  content: "−";
+}
+
+.filtro-categoria-corpo {
+  padding-bottom: 6px;
+}
+
+/* Efeito vidro embaçado para Plano Básico */
+.bloco-restrito-basico,
+.card-restrito-basico,
+.dashboard-conteudo-wrap {
+  position: relative;
+}
+
+.conteudo-borrado-basico {
+  filter: blur(10px);
+  -webkit-filter: blur(10px);
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.38;
+  transition: filter .2s ease, opacity .2s ease;
+}
+
+/* No Dashboard, aplica o desfoque em cada bloco individualmente para Convidado e Básico */
+[data-plano="convidado"] #dashboard-conteudo-premium,
+[data-plano="basico"] #dashboard-conteudo-premium {
+  filter: none;
+  opacity: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+[data-plano="convidado"] #dashboard-conteudo-premium .painel-humano-bloco,
+[data-plano="basico"] #dashboard-conteudo-premium .painel-humano-bloco,
+#dashboard-conteudo-premium.conteudo-borrado-basico .painel-humano-bloco {
+  filter: blur(10px);
+  -webkit-filter: blur(10px);
+  opacity: 0.35;
+  pointer-events: none;
+  user-select: none;
+}
+
+.seletor-plano-topo {
+  display: none !important;
+}
+
+.selo-acesso-topo {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.selo-acesso-basico {
+  background: #E2E8F0;
+  color: #334155;
+}
+
+.selo-acesso-premium {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.selo-acesso-desenvolvedor {
+  background: #012A5E;
+  color: #00EFE9;
+}
+
+.hero-eyebrow {
+  display: none !important;
+}
+
+.rodape-radar-creditos {
+  text-align: left;
+  padding: 6px 0 10px;
+}
+
+.rodape-creditos-linha {
+  margin: 0 0 6px !important;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.aviso-vidro-dashboard {
+  align-items: start;
+  padding-top: 64px;
+  background: rgba(244, 247, 252, 0.72) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}
+
+.card-quadrado-interno {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 10px;
+}
+
+.aviso-vidro-premium {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 16px;
+  background: rgba(244, 247, 252, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: inherit;
+  z-index: 2;
+}
+
+[data-plano="convidado"] #aviso-dashboard-basico,
+[data-plano="basico"] #aviso-dashboard-basico {
+  display: grid !important;
+}
+
+.aviso-vidro-premium>span,
+.aviso-vidro-premium>div {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #C8D6EA;
+  color: #012A5E;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(1, 42, 94, 0.12);
+}
+
+.hero-eyebrow {
+  display: none !important;
+}
+
+.rodape-radar-creditos {
+  text-align: left;
+  padding: 6px 0 10px;
+}
+
+.rodape-creditos-linha {
+  margin: 0 0 6px !important;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.aviso-vidro-dashboard {
+  align-items: start;
+  padding-top: 64px;
+}
+
+.aviso-vidro-dashboard>div {
+  max-width: 440px;
+  padding: 20px 24px;
+}
+
+/* Modal mais largo para detalhes da startup em explorar.html */
+.janela-larga {
+  max-width: 860px;
+  width: 94vw;
+}
+
+/* Cabeçalhos ordenáveis da tabela de municípios */
+.th-ordenavel {
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.th-ordenavel:hover {
+  background: #E8F0FC;
+  color: #164194;
+}
+
+.th-ordenavel.ordenado {
+  color: #164194;
+  background: #EDF3FC;
+}
+
+.seta-ordem {
+  font-size: 0.78rem;
+  opacity: 0.7;
+  margin-left: 4px;
+}
+
+
+/* =============================================================
+   RESPONSIVIDADE MOBILE, TABLET E FIXAÇÃO DO TOPO (CIMATEC CONNECT)
+   ============================================================= */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  padding-top: 76px;
+}
+
+.cabecalho {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1400;
+  background: #FFFFFF;
+}
+
+main,
+.container,
+.explorar-layout,
+.explorar-conteudo,
+.painel-filtros,
+.painel-humano-grade-2,
+.painel-humano-grade-3,
+.painel-humano-bloco,
+.dashboard-conteudo-wrap,
+.grafico-caixa,
+.card,
+.card-quadrado,
+.dados-lista>div {
+  min-width: 0;
+}
+
+.hero,
+.cimatec-hero-interna,
+.ticker,
+.grafico-caixa {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.grafico-caixa canvas {
+  max-width: 100% !important;
+}
+
+.matriz-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1180px) {
+  body {
+    padding-top: 64px;
+  }
+
+  .cabecalho-linha {
+    height: 64px;
+  }
+
+  .logo-cimatec-img {
+    height: 36px;
+    max-height: 36px;
+  }
+
+  .menu {
+    z-index: 1450;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    padding: 14px 4% 22px;
+    gap: 10px;
+  }
+
+  .menu a:not(.botao) {
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--cor-borda);
+    width: 100%;
+  }
+
+  .menu .botao,
+  .menu .selo-acesso-topo {
+    width: 100%;
+    justify-content: center;
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  .container {
+    width: 92%;
+  }
+
+  .secao {
+    padding: 26px 0;
+  }
+
+  h1,
+  .hero-cimatec-texto h1 {
+    font-size: 1.32rem !important;
+    line-height: 1.24 !important;
+  }
+
+  .hero-cimatec-texto h1 strong {
+    font-size: 1.18rem;
+  }
+
+  h2,
+  .titulo-cimatec-bloco h2 {
+    font-size: 1.06rem !important;
+    line-height: 1.25;
+  }
+
+  h3 {
+    font-size: 0.96rem;
+  }
+
+  p,
+  .muted {
+    font-size: 0.9rem;
+  }
+
+  .hero {
+    padding: 26px 0 30px;
+  }
+
+  .hero-acoes {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .hero-acoes .botao {
+    width: 100%;
+    min-height: 42px;
+    font-size: 0.84rem;
+  }
+
+  .indicadores {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .indicador {
+    padding: 12px 14px;
+  }
+
+  .indicador strong {
+    font-size: 1.32rem;
+  }
+
+  .indicador span {
+    font-size: 0.76rem;
+  }
+
+  .secao-titulo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .secao-titulo .botao {
+    width: 100%;
+  }
+
+  .filtros {
+    grid-template-columns: 1fr !important;
+  }
+
+  .painel-filtros {
+    position: static !important;
+    width: 100%;
+    padding: 14px;
+  }
+
+  #mapa {
+    height: 250px;
+  }
+
+  .barra-resultados {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .barra-resultados-dir {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .grade-cards-quadrados {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .card-quadrado {
+    min-height: 210px;
+    padding: 14px;
+  }
+
+  .resumo-humano-kpis {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .kpi-humano {
+    padding: 14px 16px;
+  }
+
+  .kpi-humano-valor {
+    font-size: 1.42rem;
+  }
+
+  .kpi-humano-rotulo,
+  .kpi-humano-nota {
+    font-size: 0.8rem;
+  }
+
+  .painel-humano-grade-2,
+  .painel-humano-grade-3 {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .painel-humano-bloco {
+    padding: 14px 12px;
+  }
+
+  .painel-humano-cabecalho {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+
+  .painel-humano-cabecalho h2 {
+    font-size: 0.96rem !important;
+  }
+
+  .painel-humano-cabecalho p {
+    font-size: 0.8rem;
+  }
+
+  .grafico-caixa {
+    height: 240px;
+  }
+
+  .grafico-caixa-alta {
+    height: 270px;
+  }
+
+  .perfil-topo,
+  .perfil-grade,
+  .cadastro-grade,
+  .linha-campos,
+  .dados-lista {
+    grid-template-columns: 1fr !important;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .janela,
+  .janela-larga {
+    width: 95vw;
+    max-width: 95vw;
+    padding: 16px 14px;
+    max-height: 90vh;
+  }
+
+  .janela-cabecalho {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .rodape {
+    padding-top: 32px;
+  }
+
+  .rodape-institucional-topo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .rodape-links-institucionais {
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+
+  .rodape-radar-creditos {
+    text-align: left;
+  }
+
+  .rodape-creditos-linha {
+    font-size: 0.8rem;
+  }
+
+  .rodape-legal {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .marca-divisor,
+  .logo-sub {
+    display: none;
+  }
+
+  .logo-titulo {
+    font-size: 0.92rem;
+  }
+
+  .indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .paginacao {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .paginacao-botoes {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+
+/* Spinner de carregamento nos botões */
+.spinner-btn {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: girarSpinner 0.7s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes girarSpinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Abas e exportação do Painel de Dados */
+.dash-abas {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.dash-tab {
+  background: var(--branco);
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  padding: 9px 18px;
+  font-family: var(--fonte-display);
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--cimatec-primary-2);
+  cursor: pointer;
+  transition: all .15s ease;
+}
+
+.dash-tab.ativo {
+  background: var(--cimatec-primary-2);
+  color: #fff;
+  border-color: var(--cimatec-primary-2);
+}
+
+.dash-cabecalho-acoes {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.grafico-acoes {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.botao-export {
+  background: var(--nevoa);
+  border: 1px solid var(--cor-borda);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-family: var(--fonte-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cimatec-primary-2);
+  cursor: pointer;
+}
+
+.botao-export:hover:not(:disabled) {
+  background: var(--cimatec-primary-2);
+  color: #fff;
+}
+
+.botao-export:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Home: Fontes de capital e próximos prazos */
+.home-capital-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.home-capital-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 860px) {
+  .home-capital-kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .home-capital-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .home-capital-kpis {
+    grid-template-columns: 1fr;
+  }
+}
+
+.barra-estagio-item {
+  display: grid;
+  grid-template-columns: 152px 1fr 44px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+}
+
+.barra-estagio-item strong {
+  text-align: right;
+  color: var(--cimatec-primary-2);
+}
+
+.prazo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--cor-borda);
+  text-decoration: none;
+  color: inherit;
+}
+
+.prazo-item:last-child {
+  border-bottom: 0;
+}
+
+.prazo-item strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--cimatec-primary-2);
+}
+
+.prazo-item:hover strong {
+  color: var(--cimatec-primary-3);
+}
+
+.badge-prazo {
+  flex-shrink: 0;
+  background: #FFF3E0;
+  color: #B45309;
+  font-weight: 700;
+  font-size: 0.76rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Rodapé clean em 3 colunas */
+.rodape-grid-clean {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr 1.4fr;
+  gap: 28px 36px;
+  padding: 34px 0 24px;
+  align-items: start;
+}
+
+.rodape-desc {
+  margin: 10px 0 14px;
+  max-width: 44ch;
+  font-size: 0.88rem !important;
+}
+
+.rodape-col-titulo {
+  display: block;
+  font-family: var(--fonte-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7DB9F7;
+  margin-bottom: 10px;
+}
+
+.rodape-col-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rodape-col-links a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+
+.rodape-col-links a:hover {
+  color: #00EFE9;
+}
+
+.rodape-col-equipe {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rodape-legais a {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+
+.rodape-legais a:hover {
+  color: #00EFE9;
+}
+
+@media (max-width: 900px) {
+  .rodape-grid-clean {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+/* Logos ovais CIMATEC e Shark Tank Brasil nos cards e modais */
+.badge-diferencial-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  width: auto;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.badge-diferencial-logo img {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  display: block;
+  object-fit: contain;
+}
+
+#st-modal-badges .badge-diferencial-logo,
+.perfil-topo .badge-diferencial-logo {
+  height: 32px;
+}
+
+/* Tooltips informativos (i) */
+.info-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.info-tooltip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #93B8E8;
+  background: #EDF4FD;
+  color: var(--cimatec-primary-2);
+  font-family: var(--fonte-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-style: normal;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.info-tooltip-btn:hover,
+.info-tooltip-btn:focus-visible,
+.info-tooltip-wrap.aberto .info-tooltip-btn {
+  background: var(--cimatec-primary-1);
+  color: #ffffff;
+  border-color: var(--cimatec-primary-1);
+  outline: none;
+}
+
+.info-tooltip-box {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(320px, 78vw);
+  background: #012A5E;
+  color: #ffffff;
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.45;
+  box-shadow: 0 10px 28px rgba(1, 42, 94, 0.25);
+  z-index: 90;
+  text-align: left;
+  white-space: normal;
+}
+
+.info-tooltip-dir .info-tooltip-box {
+  left: 0;
+  transform: none;
+}
+
+.info-tooltip-esq .info-tooltip-box {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.info-tooltip-baixo .info-tooltip-box {
+  bottom: auto;
+  top: calc(100% + 8px);
+  left: 0;
+  transform: none;
+}
+
+.info-tooltip-dir-baixo .info-tooltip-box {
+  left: 0;
+  top: calc(100% + 8px);
+  bottom: auto;
+  transform: none;
+}
+
+.info-tooltip-esq-baixo .info-tooltip-box {
+  left: auto;
+  right: 0;
+  top: calc(100% + 8px);
+  bottom: auto;
+  transform: none;
+}
+
+.info-tooltip-box strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #7CEBFF;
+  font-size: 0.81rem;
+}
+
+.info-tooltip-lista {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.info-tooltip-lista li {
+  margin-bottom: 4px;
+}
+
+.info-tooltip-lista li:last-child {
+  margin-bottom: 0;
+}
+
+.info-tooltip-wrap:hover .info-tooltip-box,
+.info-tooltip-wrap:focus-within .info-tooltip-box,
+.info-tooltip-wrap.aberto .info-tooltip-box {
+  display: block;
+}
+
+/* Paginação completa com escolha de página no Dashboard */
+.paginacao-ir-para {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 2px 0 4px;
+  font-size: 0.8rem;
+  color: var(--cinza);
+  font-weight: 600;
+}
+
+.paginacao-ir-para input {
+  width: 54px;
+  padding: 3px 6px;
+  font-size: 0.8rem;
+  text-align: center;
+  height: 30px;
+}

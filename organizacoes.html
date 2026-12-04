@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizações</title>
+  <link rel="stylesheet" href="css/estilo.css?v=20261204c">
+</head>
+
+<body>
+  <main id="conteudo" class="secao container">
+    <h1 style="margin-bottom:6px">Organizações e apoiadores do ecossistema</h1>
+    <p class="muted" style="margin-top:0">Aceleradoras, incubadoras, fundos de investimento, hubs, parques tecnológicos,
+      ICTs e corporações. Clique em qualquer instituição para consultar seus programas, tese de atuação, contatos e site
+      oficial. <a href="sobre.html#glossario">Ver glossário de termos →</a></p>
+
+    <div class="explorar-layout">
+      <aside class="painel-filtros" aria-label="Filtros de organizações">
+        <div class="painel-filtros-topo painel-filtros-topo-empilhado">
+          <div class="painel-filtros-topo-acoes">
+            <button type="button" class="botao botao-linha botao-pequeno" id="g-alternar-filtros" title="Expandir ou recolher todos os filtros">Expandir</button>
+            <button type="button" class="botao botao-linha botao-pequeno" id="g-limpar">Limpar</button>
+          </div>
+          <h2>Filtros (<span id="g-qtd-filtros">0</span>)</h2>
+        </div>
+
+        <details class="filtro-acordeao" open>
+          <summary class="filtro-acordeao-titulo"><span>Palavra-chave</span></summary>
+          <div class="filtro-acordeao-corpo">
+            <input id="g-busca" type="search" placeholder="Nome, gestor, CNPJ..." aria-label="Buscar organização">
+          </div>
+        </details>
+
+        <details class="filtro-acordeao" open>
+          <summary class="filtro-acordeao-titulo"><span>Abrangência</span></summary>
+          <div class="filtro-acordeao-corpo">
+            <input id="g-escopo" type="search" list="dl-g-escopo" placeholder="Nacional ou Internacional..."
+              aria-label="Abrangência">
+            <datalist id="dl-g-escopo"></datalist>
+          </div>
+        </details>
+
+        <details class="filtro-acordeao" open>
+          <summary class="filtro-acordeao-titulo"><span>Categoria de apoiador</span></summary>
+          <div class="filtro-acordeao-corpo">
+            <input id="g-tipo" type="search" list="dl-g-tipo" placeholder="Digite ou selecione..."
+              aria-label="Categoria de apoiador">
+            <datalist id="dl-g-tipo"></datalist>
+          </div>
+        </details>
+
+        <details class="filtro-acordeao" open>
+          <summary class="filtro-acordeao-titulo"><span>Estado (UF)</span></summary>
+          <div class="filtro-acordeao-corpo">
+            <input id="g-uf" type="search" list="dl-g-uf" placeholder="Digite ou selecione..." aria-label="Estado">
+            <datalist id="dl-g-uf"></datalist>
+          </div>
+        </details>
+
+        <details class="filtro-acordeao">
+          <summary class="filtro-acordeao-titulo"><span>País</span></summary>
+          <div class="filtro-acordeao-corpo">
+            <input id="g-pais" type="search" list="dl-g-pais" placeholder="Digite ou selecione..." aria-label="País">
+            <datalist id="dl-g-pais"></datalist>
+          </div>
+        </details>
+
+        <details class="filtro-acordeao">
+          <summary class="filtro-acordeao-titulo"><span>Estágio atendido</span></summary>
+          <div class="filtro-acordeao-corpo">
+            <input id="g-estagio" type="search" list="dl-g-estagio" placeholder="Digite ou selecione..."
+              aria-label="Estágio atendido">
+            <datalist id="dl-g-estagio"></datalist>
+          </div>
+        </details>
+
+        <p class="muted" style="font-size:0.82rem;margin:12px 0 0">Dúvida em algum termo? <a
+            href="sobre.html#glossario">Consulte o Glossário →</a></p>
+      </aside>
+
+      <div class="explorar-conteudo">
+        <div class="barra-resultados">
+          <div class="barra-resultados-esq">
+            <h2 id="g-contador" style="margin:0;font-size:1.1rem"></h2>
+            <span class="muted texto-paginacao-padrao" id="g-faixa-exibicao"></span>
+          </div>
+          <div class="barra-resultados-dir">
+            <div class="seletor-pagina">
+              <label for="g-por-pagina" style="margin:0">Exibir:</label>
+              <select id="g-por-pagina" aria-label="Quantidade de organizações por página">
+                <option value="12" selected>12 por página</option>
+                <option value="36">36 por página</option>
+                <option value="96">96 por página</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="grade-cards-quadrados" id="g-lista"></div>
+        <div class="paginacao" id="g-paginacao"></div>
+      </div>
+    </div>
+
+    <section class="secao" id="cadastrar">
+      <div class="card">
+        <h2>Credencie sua organização</h2>
+        <p class="muted">Integre a rede de apoiadores do diretório e divulgue oportunidades para startups.</p>
+        <form id="form-org">
+          <div class="linha-campos">
+            <div class="campo"><label for="n-nome">Nome da instituição *</label><input id="n-nome" required></div>
+            <div class="campo"><label for="n-tipo">Categoria *</label><select id="n-tipo" required></select></div>
+          </div>
+          <div class="linha-campos">
+            <div class="campo"><label for="n-cidade">Cidade *</label><input id="n-cidade" required></div>
+            <div class="campo"><label for="n-uf">Estado (UF) *</label><select id="n-uf" required></select></div>
+          </div>
+          <div class="linha-campos">
+            <div class="campo"><label for="n-ticket">Ticket de investimento ou modalidade de apoio</label><input
+                id="n-ticket" placeholder="Ex.: Incubação residente, Cheques de R$ 500 mil..."></div>
+            <div class="campo"><label for="n-email">E-mail institucional de contato</label><input id="n-email"
+                type="email" placeholder="contato@instituicao.org.br"></div>
+          </div>
+          <div class="campo"><label for="n-desc">Resumo da atuação *</label><textarea id="n-desc" required
+              placeholder="Como a organização apoia startups, infraestrutura ou programas oferecidos."></textarea></div>
+          <div class="campo"><label for="n-site">Site oficial *</label><input id="n-site" type="url" required
+              placeholder="https://"></div>
+          <button class="botao">Solicitar cadastro</button>
+          <p class="aviso aviso-ok oculto" id="n-ok" style="margin-top:12px">Solicitação de cadastro enviada para
+            aprovação da curadoria ✓</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE DETALHES DA ORGANIZAÇÃO / APOIADOR -->
+  <div class="janela-fundo oculto" id="janela-organizacao" role="dialog" aria-modal="true"
+    aria-labelledby="org-modal-titulo">
+    <div class="janela">
+      <div class="janela-cabecalho">
+        <div style="display:flex;gap:14px;align-items:center">
+          <div id="org-modal-avatar"></div>
+          <div>
+            <div class="tags" id="org-modal-tags" style="margin-bottom:6px"></div>
+            <h2 id="org-modal-titulo" style="margin:0"></h2>
+            <p class="muted" id="org-modal-local" style="margin:3px 0 0;font-size:0.86rem"></p>
+          </div>
+        </div>
+        <button type="button" class="janela-fechar" id="org-modal-fechar">Fechar ✕</button>
+      </div>
+      <div id="org-modal-corpo"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=20261204c"></script>
+  <script src="js/taxonomias.js?v=20261204c"></script>
+  <script src="js/dados-teste.js?v=20261204c"></script>
+  <script src="js/api.js?v=20261204c"></script>
+  <script src="js/layout.js?v=20261204c"></script>
+  <script src="js/pagina-organizacoes.js?v=20261204c"></script>
+</body>
+
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explorar startups</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/estilo.css?v=20261204c">
+</head>
+<body>
+  <main id="conteudo" class="secao container">
+    <div style="margin-bottom:24px">
+      <h1 style="margin-bottom:6px">Explorar startups mapeadas</h1>
+      <p class="muted" style="margin:0">Clique nas categorias ou filtros à esquerda para expandir/recolher e digite ou selecione uma opção da lista.</p>
+    </div>
+
+    <div class="explorar-layout">
+      <!-- PAINEL LATERAL ESQUERDO COM CATEGORIAS E FILTROS RETRÁTEIS (SANFONA) -->
+      <aside class="painel-filtros" aria-label="Filtros de busca de startups">
+        <div class="painel-filtros-topo painel-filtros-topo-empilhado">
+          <div class="painel-filtros-topo-acoes">
+            <button type="button" class="botao botao-linha botao-pequeno" id="alternar-todos-filtros" title="Expandir ou recolher todos os filtros">Expandir</button>
+            <button type="button" class="botao botao-linha botao-pequeno" id="limpar">Limpar</button>
+          </div>
+          <h2>Filtros (<span id="qtd-filtros-ativos">0</span>)</h2>
+        </div>
+
+        <details class="filtro-acordeao" open>
+          <summary class="filtro-acordeao-titulo"><span>Palavra-chave ou Razão Social</span></summary>
+          <div class="filtro-acordeao-corpo">
+            <input id="f-busca" type="search" placeholder="Nome, solução, cidade..." aria-label="Palavra-chave ou Razão Social">
+          </div>
+        </details>
+
+        <details class="filtro-acordeao" open>
+          <summary class="filtro-acordeao-titulo"><span>CNPJ da empresa</span></summary>
+          <div class="filtro-acordeao-corpo">
+            <input id="f-cnpj" type="search" placeholder="00.000.000/0001-00" aria-label="CNPJ da empresa">
+          </div>
+        </details>
+
+        <details class="filtro-acordeao">
+          <summary class="filtro-acordeao-titulo"><span>Presença / Programa</span></summary>
+          <div class="filtro-acordeao-corpo">
+            <input id="f-diferencial" type="search" list="dl-f-diferencial" placeholder="Digite ou selecione..." aria-label="Presença ou Programa">
+            <datalist id="dl-f-diferencial"></datalist>
+          </div>
+        </details>
+
+        <details class="filtro-categoria-acordeao" open>
+          <summary class="filtro-categoria-titulo"><span>Localização</span></summary>
+          <div class="filtro-categoria-corpo">
+            <details class="filtro-acordeao" open>
+              <summary class="filtro-acordeao-titulo"><span>Abrangência</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="f-escopo" type="search" list="dl-f-escopo" placeholder="Nacional ou Internacional..." aria-label="Abrangência">
+                <datalist id="dl-f-escopo"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>País</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="f-pais" type="search" list="dl-f-pais" placeholder="Digite ou selecione..." aria-label="País">
+                <datalist id="dl-f-pais"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Região</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="f-regiao" type="search" list="dl-f-regiao" placeholder="Digite ou selecione..." aria-label="Região">
+                <datalist id="dl-f-regiao"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Estado (UF)</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="f-uf" type="search" list="dl-f-uf" placeholder="Digite ou selecione..." aria-label="Estado (UF)">
+                <datalist id="dl-f-uf"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Tipo de município</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="f-localidade" type="search" list="dl-f-localidade" placeholder="Digite ou selecione..." aria-label="Tipo de município">
+                <datalist id="dl-f-localidade">
+                  <option value="Capital">
+                  <option value="Interior">
+                </datalist>
+              </div>
+            </details>
+          </div>
+        </details>
+
+        <details class="filtro-categoria-acordeao" open>
+          <summary class="filtro-categoria-titulo"><span>Mercado &amp; Operação</span></summary>
+          <div class="filtro-categoria-corpo">
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Setor produtivo</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="f-setor" type="search" list="dl-f-setor" placeholder="Digite ou selecione..." aria-label="Setor produtivo">
+                <datalist id="dl-f-setor"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Estágio de maturidade</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="f-estagio" type="search" list="dl-f-estagio" placeholder="Digite ou selecione..." aria-label="Estágio de maturidade">
+                <datalist id="dl-f-estagio"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Modelo de negócio</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="f-modelo" type="search" list="dl-f-modelo" placeholder="Digite ou selecione..." aria-label="Modelo de negócio">
+                <datalist id="dl-f-modelo"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Público-alvo</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="f-publico" type="search" list="dl-f-publico" placeholder="Digite ou selecione..." aria-label="Público-alvo">
+                <datalist id="dl-f-publico"></datalist>
+              </div>
+            </details>
+          </div>
+        </details>
+
+        <details class="filtro-categoria-acordeao">
+          <summary class="filtro-categoria-titulo"><span>Porte, Capital &amp; Tecnologia</span></summary>
+          <div class="filtro-categoria-corpo">
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Tecnologia habilitadora</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="f-tecnologia" type="search" list="dl-f-tecnologia" placeholder="Digite ou selecione..." aria-label="Tecnologia habilitadora">
+                <datalist id="dl-f-tecnologia"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Tamanho da equipe (Porte)</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="f-tamanhoTime" type="search" list="dl-f-tamanhoTime" placeholder="Digite ou selecione..." aria-label="Tamanho da equipe">
+                <datalist id="dl-f-tamanhoTime"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Faixa de faturamento anual</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="f-faturamento" type="search" list="dl-f-faturamento" placeholder="Digite ou selecione..." aria-label="Faixa de faturamento anual">
+                <datalist id="dl-f-faturamento"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Captação / Investimento</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="f-investimento" type="search" list="dl-f-investimento" placeholder="Digite ou selecione..." aria-label="Captação ou Investimento">
+                <datalist id="dl-f-investimento"></datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Ano de fundação (a partir de)</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="f-anoMin" type="search" list="dl-f-anoMin" placeholder="Ex.: 2020" aria-label="Ano de fundação">
+                <datalist id="dl-f-anoMin">
+                  <option value="2024">
+                  <option value="2022">
+                  <option value="2020">
+                  <option value="2018">
+                </datalist>
+              </div>
+            </details>
+          </div>
+        </details>
+
+        <details class="filtro-categoria-acordeao">
+          <summary class="filtro-categoria-titulo"><span>Regulação &amp; PI</span></summary>
+          <div class="filtro-categoria-corpo">
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Marco Legal (LC 182/2021)</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="f-marcoLegal" type="search" list="dl-f-marcoLegal" placeholder="Digite ou selecione..." aria-label="Marco Legal">
+                <datalist id="dl-f-marcoLegal">
+                  <option value="Enquadrada no Marco Legal">
+                  <option value="Não declarada">
+                </datalist>
+              </div>
+            </details>
+
+            <details class="filtro-acordeao">
+              <summary class="filtro-acordeao-titulo"><span>Propriedade Intelectual (INPI)</span></summary>
+              <div class="filtro-acordeao-corpo">
+                <input id="f-patente" type="search" list="dl-f-patente" placeholder="Digite ou selecione..." aria-label="Propriedade Intelectual">
+                <datalist id="dl-f-patente">
+                  <option value="Com patente / registro de software">
+                  <option value="Sem patente registrada">
+                </datalist>
+              </div>
+            </details>
+          </div>
+        </details>
+        <p class="muted" style="font-size:0.82rem;margin:12px 0 0">Dúvida em algum termo? <a href="sobre.html#glossario">Consulte o Glossário →</a></p>
+      </aside>
+
+      <!-- CONTEÚDO À DIREITA: MAPA + CONTROLES + LISTA PAGINADA -->
+      <div class="explorar-conteudo">
+        <div id="mapa" role="region" aria-label="Mapa georreferenciado das startups"></div>
+
+        <div class="barra-resultados">
+          <div class="barra-resultados-esq">
+            <h2 id="contador" style="margin:0;font-size:1.1rem"></h2>
+            <span class="muted texto-paginacao-padrao" id="faixa-exibicao"></span>
+          </div>
+          <div class="barra-resultados-dir">
+            <div class="seletor-pagina">
+              <label for="f-por-pagina" style="margin:0">Exibir:</label>
+              <select id="f-por-pagina" aria-label="Quantidade de startups por página">
+                <option value="12" selected>12 por página</option>
+                <option value="36">36 por página</option>
+                <option value="96">96 por página</option>
+              </select>
+            </div>
+            <button type="button" class="botao botao-linha botao-pequeno" id="salvar-busca" title="Guarda os filtros atuais nos seus favoritos para consulta rápida">
+              Salvar esta busca
+            </button>
+          </div>
+        </div>
+
+        <div class="buscas-salvas-painel oculto" id="painel-buscas-salvas">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <strong>Buscas salvas &amp; Monitoramento</strong>
+            <span class="muted" style="font-size:0.84rem">Clique em um recorte salvo para reaplicar os filtros rapidamente</span>
+          </div>
+          <div class="buscas-salvas-lista" id="lista-buscas-salvas"></div>
+        </div>
+
+        <div class="grade-cards-quadrados" id="lista"></div>
+
+        <div class="paginacao" id="paginacao"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL DE DETALHES DA STARTUP (MANTÉM A BUSCA ATIVA AO FECHAR) -->
+  <div class="janela-fundo oculto" id="janela-startup" role="dialog" aria-modal="true" aria-labelledby="st-modal-titulo">
+    <div class="janela janela-larga">
+      <div class="janela-cabecalho">
+        <div style="display:flex;gap:14px;align-items:center;min-width:0">
+          <div id="st-modal-logo"></div>
+          <div style="min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <h2 id="st-modal-titulo" style="margin:0"></h2>
+              <span id="st-modal-badges"></span>
+            </div>
+            <p class="muted" id="st-modal-sub" style="margin:4px 0 0;font-size:0.86rem"></p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+          <span id="st-modal-acoes"></span>
+          <button type="button" class="janela-fechar" id="st-modal-fechar" aria-label="Fechar janela">×</button>
+        </div>
+      </div>
+      <div id="st-modal-corpo"></div>
+    </div>
+  </div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/config.js?v=20261204c"></script>
+  <script src="js/taxonomias.js?v=20261204c"></script>
+  <script src="js/dados-teste.js?v=20261204c"></script>
+  <script src="js/api.js?v=20261204c"></script>
+  <script src="js/layout.js?v=20261204c"></script>
+  <script src="js/pagina-explorar.js?v=20261204c"></script>
+</body>
+</html>

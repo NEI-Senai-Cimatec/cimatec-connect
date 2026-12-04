@@ -1,0 +1,23 @@
+{
+  "name": "cimatec-connect",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build_check.mjs",
+    "start": "node server.mjs",
+    "migrate": "node scripts/migrate_neon.mjs"
+  },
+  "dependencies": {
+    "@neon/auth": "^0.2.0",
+    "@neon/config": "^1.14.7",
+    "@neon/env": "^2.1.10",
+    "@neondatabase/serverless": "^1.0.2",
+    "dotenv": "^17.3.1",
+    "jose": "^6.1.1",
+    "pg": "^8.16.3"
+  }
+}

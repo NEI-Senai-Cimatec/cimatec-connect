@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oportunidades</title>
+  <link rel="stylesheet" href="css/estilo.css?v=20261204c">
+</head>
+<body>
+  <main id="conteudo" class="secao container">
+    <div class="secao-titulo">
+      <div>
+        <h1 style="margin-bottom:6px">Oportunidades para startups</h1>
+        <p class="muted" style="margin:0">Editais de subvenção, programas de aceleração, hackathons, desafios industriais, cursos e benefícios. Clique em qualquer oportunidade para consultar os requisitos, o site que divulga e o link direto de inscrição.</p>
+      </div>
+      <button class="botao" id="abrir-publicar">Publicar oportunidade</button>
+    </div>
+
+    <div class="explorar-layout">
+      <aside class="painel-filtros" aria-label="Filtros de oportunidades">
+        <div class="painel-filtros-topo painel-filtros-topo-empilhado">
+          <div class="painel-filtros-topo-acoes">
+            <button type="button" class="botao botao-linha botao-pequeno" id="o-alternar-filtros" title="Expandir ou recolher todos os filtros">Expandir</button>
+            <button type="button" class="botao botao-linha botao-pequeno" id="o-limpar">Limpar</button>
+          </div>
+          <h2>Filtros (<span id="o-qtd-filtros">0</span>)</h2>
+        </div>
+
+        <details class="filtro-acordeao" open>
+          <summary class="filtro-acordeao-titulo"><span>Palavra-chave</span></summary>
+          <div class="filtro-acordeao-corpo">
+            <input id="o-busca" type="search" placeholder="Título, tema, Finep, NASA..." aria-label="Buscar oportunidade">
+          </div>
+        </details>
+
+        <details class="filtro-acordeao" open>
+          <summary class="filtro-acordeao-titulo"><span>Modalidade / Tipo</span></summary>
+          <div class="filtro-acordeao-corpo">
+            <input id="o-tipo" type="search" list="dl-o-tipo" placeholder="Digite ou selecione..." aria-label="Modalidade ou Tipo">
+            <datalist id="dl-o-tipo"></datalist>
+          </div>
+        </details>
+
+        <details class="filtro-acordeao" open>
+          <summary class="filtro-acordeao-titulo"><span>Abrangência</span></summary>
+          <div class="filtro-acordeao-corpo">
+            <input id="o-escopo" type="search" list="dl-o-escopo" placeholder="Nacional ou Internacional..." aria-label="Abrangência">
+            <datalist id="dl-o-escopo"></datalist>
+          </div>
+        </details>
+
+        <details class="filtro-acordeao" open>
+          <summary class="filtro-acordeao-titulo"><span>Setor elegível</span></summary>
+          <div class="filtro-acordeao-corpo">
+            <input id="o-setor" type="search" list="dl-o-setor" placeholder="Digite ou selecione..." aria-label="Setor elegível">
+            <datalist id="dl-o-setor"></datalist>
+          </div>
+        </details>
+
+        <details class="filtro-acordeao" open>
+          <summary class="filtro-acordeao-titulo"><span>Estado (UF)</span></summary>
+          <div class="filtro-acordeao-corpo">
+            <input id="o-uf" type="search" list="dl-o-uf" placeholder="Digite ou selecione um estado..." aria-label="Estado (UF)">
+            <datalist id="dl-o-uf"></datalist>
+          </div>
+        </details>
+
+        <details class="filtro-acordeao">
+          <summary class="filtro-acordeao-titulo"><span>Situação</span></summary>
+          <div class="filtro-acordeao-corpo">
+            <input id="o-situacao" type="search" list="dl-o-situacao" placeholder="Digite ou selecione..." aria-label="Situação">
+            <datalist id="dl-o-situacao"></datalist>
+          </div>
+        </details>
+
+        <p class="muted" style="font-size:0.82rem;margin:12px 0 0">Dúvida em algum termo? <a href="sobre.html#glossario">Consulte o Glossário →</a></p>
+      </aside>
+
+      <div class="explorar-conteudo">
+        <div class="barra-resultados">
+          <div class="barra-resultados-esq">
+            <p class="muted" id="o-contador" style="font-size:0.9rem;margin:0"></p>
+          </div>
+          <div class="barra-resultados-dir">
+            <div class="seletor-pagina">
+              <label for="o-ordem" style="margin:0">Ordenar por:</label>
+              <select id="o-ordem" aria-label="Ordenar oportunidades">
+                <option value="az" selected>Ordem alfabética (A a Z)</option>
+                <option value="za">Ordem alfabética (Z a A)</option>
+                <option value="prazo_asc">Prazo da oportunidade (mais próximo)</option>
+                <option value="prazo_desc">Prazo da oportunidade (mais distante)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="grade-cards-quadrados" id="o-lista"></div>
+      </div>
+    </div>
+
+    <section class="secao oculto" id="publicar">
+      <div class="card">
+        <h2>Publicar nova oportunidade</h2>
+        <p class="muted">Divulgue editais, cursos, desafios de inovação aberta ou programas para as startups do diretório.</p>
+        <form id="form-oportunidade">
+          <div class="campo"><label for="p-titulo">Título da oportunidade *</label><input id="p-titulo" required></div>
+          <div class="linha-campos">
+            <div class="campo"><label for="p-tipo">Tipo *</label><select id="p-tipo" required></select></div>
+            <div class="campo"><label for="p-prazo">Prazo limite de inscrição *</label><input id="p-prazo" type="date" required></div>
+          </div>
+          <div class="linha-campos">
+            <div class="campo"><label for="p-org">Instituição / Organização responsável *</label><input id="p-org" required></div>
+            <div class="campo"><label for="p-valor">Recurso / Benefício oferecido</label><input id="p-valor" placeholder="Ex.: Até R$ 200 mil, Gratuito, Bolsa..."></div>
+          </div>
+          <div class="linha-campos">
+            <div class="campo"><label for="p-modalidade">Formato / Local</label><input id="p-modalidade" placeholder="Ex.: Online, Presencial em Salvador/BA..."></div>
+            <div class="campo"><label for="p-link">Site oficial para verificação e inscrição *</label><input id="p-link" type="url" required placeholder="https://"></div>
+          </div>
+          <div class="campo"><label for="p-desc">Resumo da oportunidade *</label><textarea id="p-desc" required placeholder="Síntese exibida na listagem principal."></textarea></div>
+          <div class="campo"><label for="p-detalhes">Informações detalhadas e requisitos de participação</label><textarea id="p-detalhes" placeholder="Objetivos, cronograma, quem pode se inscrever e documentos exigidos."></textarea></div>
+          <button class="botao">Publicar oportunidade</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE DETALHES DA OPORTUNIDADE -->
+  <div class="janela-fundo oculto" id="janela-oportunidade" role="dialog" aria-modal="true" aria-labelledby="op-modal-titulo">
+    <div class="janela">
+      <div class="janela-cabecalho">
+        <div>
+          <div class="tags" id="op-modal-tags" style="margin-bottom:8px"></div>
+          <h2 id="op-modal-titulo" style="margin:0"></h2>
+          <p class="muted" id="op-modal-org" style="margin:4px 0 0;font-weight:600"></p>
+        </div>
+        <button type="button" class="janela-fechar" id="op-modal-fechar">Fechar ✕</button>
+      </div>
+      <div id="op-modal-corpo"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=20261204c"></script>
+  <script src="js/taxonomias.js?v=20261204c"></script>
+  <script src="js/dados-teste.js?v=20261204c"></script>
+  <script src="js/api.js?v=20261204c"></script>
+  <script src="js/layout.js?v=20261204c"></script>
+  <script src="js/pagina-oportunidades.js?v=20261204c"></script>
+</body>
+</html>

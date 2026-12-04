@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil da startup</title>
+  <link rel="stylesheet" href="css/estilo.css?v=20261204c">
+</head>
+<body>
+  <main id="conteudo" class="secao container">
+    <p><a href="explorar.html">← Voltar para a vitrine</a></p>
+    <div id="perfil"></div>
+  </main>
+
+  <div class="janela-fundo oculto" id="janela-conexao">
+    <form class="janela" id="form-conexao">
+      <h3>Pedir conexão</h3>
+      <p class="muted">A startup recebe sua mensagem e decide se aceita conversar.</p>
+      <div class="campo"><label for="c-nome">Seu nome e empresa</label><input id="c-nome" required></div>
+      <div class="campo"><label for="c-msg">Mensagem</label><textarea id="c-msg" required placeholder="Ex.: Sou de um fundo e quero conhecer melhor a solução."></textarea></div>
+      <div class="navegacao-etapas">
+        <button type="button" class="botao botao-linha" id="c-cancelar">Cancelar</button>
+        <button class="botao">Enviar pedido</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/config.js?v=20261204c"></script>
+  <script src="js/taxonomias.js?v=20261204c"></script>
+  <script src="js/dados-teste.js?v=20261204c"></script>
+  <script src="js/api.js?v=20261204c"></script>
+  <script src="js/layout.js?v=20261204c"></script>
+  <script src="js/pagina-startup.js?v=20261204c"></script>
+</body>
+</html>

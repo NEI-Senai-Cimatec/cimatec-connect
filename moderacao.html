@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Desenvolvedor</title>
+  <link rel="stylesheet" href="css/estilo.css?v=20261204c">
+</head>
+<body>
+  <main id="conteudo" class="secao container">
+    <h1>Painel do Desenvolvedor</h1>
+    <p class="muted">Área exclusiva do perfil <strong>Desenvolvedor</strong> para aprovação de novas startups cadastradas, gestão de níveis de acesso dos usuários e auditoria.</p>
+
+    <div id="dev-bloqueado" class="oculto"></div>
+
+    <div id="dev-conteudo" class="oculto">
+      <section class="secao" style="padding-top:12px">
+        <h2>1. Aprovação de novas startups</h2>
+        <div id="m-lista"></div>
+      </section>
+
+      <section class="secao" style="padding-top:12px">
+        <h2>2. Aprovação de novas organizações</h2>
+        <div id="m-org-lista"></div>
+      </section>
+
+      <section class="secao" style="padding-top:12px">
+        <h2>3. Controle de acessos e usuários</h2>
+        <p class="muted">Defina quais usuários possuem acesso <strong>Básico</strong>, <strong>Premium</strong> ou <strong>Desenvolvedor</strong>.</p>
+        <div class="matriz-scroll" id="u-lista"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js?v=20261204c"></script>
+  <script src="js/taxonomias.js?v=20261204c"></script>
+  <script src="js/dados-teste.js?v=20261204c"></script>
+  <script src="js/api.js?v=20261204c"></script>
+  <script src="js/layout.js?v=20261204c"></script>
+  <script>
+    montarLayout("moderacao");
+    const areaStartups = document.getElementById("m-lista");
+    const areaOrgs = document.getElementById("m-org-lista");
+    const areaUsuarios = document.getElementById("u-lista");
+
+    async function listarStartups() {
+      const pendentes = await API.listarPendentes();
+      areaStartups.innerHTML = pendentes.length ? pendentes.map(s => `
+        <div class="card" style="margin-bottom:12px">
+          <div class="card-topo">${avatar(s.nome)}<div><h3>${esc(s.nome)}</h3><p class="muted">${esc(s.cidade)} · ${esc(s.uf)} · enviado ${tempoAtras(s.criadoEm)}</p></div></div>
+          <p>${esc(s.descricao)}</p>
+          <p class="muted" style="font-size:.9rem">Setor: ${esc(nomeDe("setores", s.setor))} · CNPJ: ${esc(s.cnpj || "não informado")} · Responsável: ${esc(s.responsavel ? s.responsavel.nome + " <" + s.responsavel.email + ">" : "-")}</p>
+          <button class="botao botao-pequeno" data-id="${s.id}" data-decisao="publicado">Aprovar</button>
+          <button class="botao botao-pequeno botao-perigo" data-id="${s.id}" data-decisao="recusado">Recusar</button>
+        </div>`).join("") : '<p class="vazio">Nenhum perfil de startup aguardando aprovação.</p>';
+    }
+
+    function listarOrgs() {
+      const pendentes = API.listarOrganizacoesPendentes ? API.listarOrganizacoesPendentes() : [];
+      areaOrgs.innerHTML = pendentes.length ? pendentes.map(o => `
+        <div class="card" style="margin-bottom:12px">
+          <div class="card-topo">${avatar(o.nome)}<div><h3>${esc(o.nome)}</h3><p class="muted">${esc(o.cidade)} · ${esc(o.uf)} · ${esc(nomeDe("tiposOrganizacao", o.tipo))}</p></div></div>
+          <p>${esc(o.descricao)}</p>
+          <button class="botao botao-pequeno" data-org-id="${o.id}" data-decisao="publicado">Aprovar</button>
+          <button class="botao botao-pequeno botao-perigo" data-org-id="${o.id}" data-decisao="recusado">Recusar</button>
+        </div>`).join("") : '<p class="vazio">Nenhuma organização aguardando aprovação.</p>';
+    }
+
+    async function listarUsuarios() {
+      const usuarios = await API.listarUsuarios();
+      areaUsuarios.innerHTML = `
+        <table class="tabela-dados">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>E-mail</th>
+              <th>Termos LGPD</th>
+              <th>Nível de acesso</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${usuarios.map(u => `
+              <tr>
+                <td><strong>${esc(u.nome)}</strong></td>
+                <td>${esc(u.email)}</td>
+                <td>v${esc(u.termoVersao || "2026.1")} (${u.termoAceitoEm ? formatarData(u.termoAceitoEm) : "-"})</td>
+                <td>
+                  <select data-alterar-nivel="${esc(u.id || u.email)}" aria-label="Nível de ${esc(u.email)}">
+                    <option value="basico" ${u.nivel === "basico" ? "selected" : ""}>Básico</option>
+                    <option value="premium" ${u.nivel === "premium" ? "selected" : ""}>Premium</option>
+                    <option value="desenvolvedor" ${u.nivel === "desenvolvedor" ? "selected" : ""}>Desenvolvedor</option>
+                  </select>
+                </td>
+              </tr>`).join("")}
+          </tbody>
+        </table>`;
+    }
+
+    if (!API.ehDesenvolvedor()) {
+      const blq = document.getElementById("dev-bloqueado");
+      blq.classList.remove("oculto");
+      blq.innerHTML = '<p class="vazio">Acesso restrito ao perfil Desenvolvedor. <a href="login.html?voltar=moderacao.html">Entrar como Desenvolvedor</a>.</p>';
+    } else {
+      document.getElementById("dev-conteudo").classList.remove("oculto");
+      areaStartups.addEventListener("click", async e => {
+        const b = e.target.closest("button[data-id]");
+        if (!b) return;
+        await API.moderar(Number(b.dataset.id), b.dataset.decisao);
+        listarStartups();
+      });
+      areaOrgs.addEventListener("click", e => {
+        const b = e.target.closest("button[data-org-id]");
+        if (!b) return;
+        API.moderarOrganizacao(Number(b.dataset.orgId), b.dataset.decisao);
+        listarOrgs();
+      });
+      areaUsuarios.addEventListener("change", async e => {
+        const sel = e.target.closest("select[data-alterar-nivel]");
+        if (!sel) return;
+        await API.alterarNivelUsuario(sel.dataset.alterarNivel, sel.value);
+      });
+      listarStartups();
+      listarOrgs();
+      listarUsuarios();
+    }
+  </script>
+</body>
+</html>

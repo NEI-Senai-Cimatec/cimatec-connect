@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre</title>
+  <link rel="stylesheet" href="css/estilo.css?v=20261204c">
+</head>
+
+<body>
+  <main id="conteudo" class="secao container" style="max-width:880px">
+    <h1 style="margin-bottom:10px">Sobre o CIMATEC Connect</h1>
+    <p>O <strong>CIMATEC Connect</strong> é a plataforma de inteligência competitiva, mapeamento e conexão do
+      ecossistema de startups desenvolvida no âmbito do <strong>SENAI CIMATEC</strong>, por meio do <strong>Núcleo de
+        Economia Industrial (NEI)</strong> e da <strong>Superintendência de Planejamento e Novos Negócios</strong>.</p>
+    <p>Seu propósito é aproximar startups de base tecnológica, indústrias, investidores, pesquisadores e instituições de
+      fomento.</p>
+
+    <h2 id="glossario" style="margin-top:40px">Guia e Glossário de Termos do Ecossistema</h2>
+    <p class="muted" style="font-size:0.9rem">Explicação simples das siglas e expressões técnicas exibidas nos filtros,
+      gráficos e fichas da plataforma.</p>
+    <div style="margin:12px 0 16px">
+      <input id="busca-glossario" type="search"
+        placeholder="Filtrar termo (ex.: SaaS, Série A, FIP, Hackathon, Equity-free...)"
+        aria-label="Filtrar termos do glossário">
+    </div>
+    <div id="lista-glossario" style="display:grid;gap:12px;margin-bottom:32px"></div>
+
+    <h2 id="termos" style="margin-top:40px">Termos de Uso</h2>
+    <p class="muted" style="font-size:0.88rem">Versão 2026.1 · Alinhada às diretrizes institucionais do SENAI CIMATEC /
+      Sistema FIEB.</p>
+
+    <h3>1. Aceitação e Objeto</h3>
+    <p>Ao acessar ou criar uma conta no <strong>CIMATEC Connect</strong>, o usuário concorda integralmente com estes
+      Termos de Uso e com a Política de Privacidade e Segurança da Informação abaixo. A plataforma tem caráter
+      informativo, analítico e de fomento ao ecossistema de inovação.</p>
+
+    <h3>2. Cadastro, Perfis e Responsabilidade pelas Informações</h3>
+    <p>O usuário compromete-se a fornecer dados verdadeiros, completos e atualizados ao cadastrar sua conta ou submeter
+      o perfil de uma startup ou organização. Os cadastros submetidos passam por curadoria e aprovação técnica antes da
+      publicação pública. O proponente responde pela legitimidade e veracidade das informações declaradas.</p>
+
+    <h3>3. Uso Permitido e Propriedade Intelectual</h3>
+    <p>As marcas, identidade visual, código-fonte, layout, taxonomias e consolidações analíticas do <strong>CIMATEC
+        Connect</strong> pertencem ao <strong>SENAI CIMATEC</strong> ou são utilizadas mediante autorização/licença. É
+      expressamente proibido:</p>
+    <ul style="padding-left:20px;line-height:1.6">
+      <li>Realizar raspagem automatizada (<em>web scraping</em>), mineração em massa, engenharia reversa ou coleta não
+        autorizada de perfis, contatos institucionais ou bases estruturadas da plataforma;</li>
+      <li>Utilizar dados de contato disponíveis no Plano Premium para envio de SPAM, abordagens ilícitas ou em desacordo
+        com a legislação vigente;</li>
+      <li>Tentar burlar controles de acesso ou políticas de segurança da aplicação.</li>
+    </ul>
+
+    <h3>4. Procedência das Bases Públicas e Isenção de Responsabilidade</h3>
+    <p>Além dos perfis cadastrados diretamente, o diretório consolida registros provenientes de fontes públicas
+      governamentais (como Dados Abertos da Receita Federal, Decreto nº 8.777/2016 e programas federais sob a Lei de
+      Acesso à Informação nº 12.527/2011) e bases abertas devidamente licenciadas (Licença MIT). O SENAI CIMATEC envida
+      esforços contínuos de verificação, mas não garante a disponibilidade ininterrupta de sites externos indicados
+      pelas startups nem se responsabiliza por negociações comerciais realizadas entre terceiros.</p>
+
+    <h3>5. Moderação, Suspensão e Alterações</h3>
+    <p>A equipe gestora e os perfis <strong>Desenvolvedor</strong> reservam-se o direito de recusar, suspender ou
+      remover cadastros inconsistentes, inativos, duplicados ou que violem estes Termos ou a legislação brasileira, bem
+      como atualizar estes Termos a qualquer tempo mediante publicação nesta página.</p>
+
+    <h2 id="privacidade" style="margin-top:40px">Política de Privacidade e Segurança da Informação (LGPD)</h2>
+    <p>Em conformidade com a <strong>Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº 13.709/2018)</strong> e
+      fundamentada nas normas técnicas de segurança da informação <strong>ABNT NBR ISO/IEC 27001 e 27002</strong>
+      adotadas pelo <strong>SENAI CIMATEC / Sistema FIEB</strong>, esta política descreve como os dados são tratados na
+      plataforma:</p>
+
+    <h3>1. Dados Coletados e Minimização</h3>
+    <ul style="padding-left:20px;line-height:1.6">
+      <li><strong>Dados de conta e autenticação:</strong> nome, e-mail institucional ou corporativo, senha armazenada
+        exclusivamente em formato criptografado (<em>hash</em> via Supabase Auth), nível de acesso e registro de aceite
+        destes Termos;</li>
+      <li><strong>Dados empresariais de startups e organizações:</strong> razão social, CNPJ, cidade/UF, setor, estágio,
+        modelo de negócio, descrição pública da solução e canais institucionais, tratados com foco em pessoa jurídica,
+        evitando a exposição pública desnecessária de dados pessoais (CPF/nome pessoal de sócios);</li>
+      <li><strong>Logs técnicos e de auditoria:</strong> registros de acesso, eventos de moderação e alterações de
+        permissões para segurança, prevenção a fraudes e prestação de contas.</li>
+    </ul>
+
+    <h3>2. Finalidade e Bases Legais</h3>
+    <p>Os dados são tratados estritamente para: (i) autenticação e controle dos níveis de acesso; (ii) operação do
+      diretório e cruzamento de startups com editais e oportunidades; (iii) moderação cadastral e auditoria de
+      segurança; e (iv) atendimento às solicitações dos titulares. As hipóteses legais aplicáveis incluem a execução de
+      contrato/procedimentos preliminares, cumprimento de obrigação legal/regulatória, legítimo interesse institucional
+      e consentimento do usuário.</p>
+
+    <h3>3. Armazenamento, Segurança e Retenção</h3>
+    <p>A infraestrutura de autenticação e banco de dados utiliza controles de acesso baseados em políticas de linha
+      (<em>Row Level Security, RLS</em>), criptografia em trânsito (TLS) e em repouso. Os dados permanecem armazenados
+      enquanto a conta ou o perfil empresarial estiver ativo ou pelo prazo necessário ao cumprimento de obrigações
+      legais e registros de auditoria.</p>
+
+    <h3>4. Cookies</h3>
+    <p>A plataforma utiliza armazenamento local/cookies estritamente necessários para manter a sessão autenticada,
+      preferências de filtros e o funcionamento adequado das páginas.</p>
+
+    <h3>5. Direitos do Titular e Encarregado de Dados (DPO)</h3>
+    <p>Em observância ao art. 18 da LGPD, o titular pode solicitar confirmação de tratamento, acesso, correção,
+      anonimização, portabilidade ou eliminação de seus dados pessoais, bem como revogar consentimentos.</p>
+    <p>Para exercer seus direitos ou tratar questões relacionadas à privacidade no âmbito do <strong>SENAI CIMATEC /
+        Sistema FIEB</strong>, entre em contato diretamente com o <strong>Encarregado pelo Tratamento de Dados Pessoais
+        (DPO)</strong> pelo e-mail <a href="mailto:dpo@fieb.org.br"><strong>dpo@fieb.org.br</strong></a> ou consulte a
+      <a href="https://senaicimatec.com.br/seguranca-da-informacao/" target="_blank" rel="noopener">Política de
+        Privacidade e Segurança da Informação oficial do SENAI CIMATEC</a>.
+    </p>
+    <p>Para dúvidas institucionais, sugestões de atualização cadastral ou informações sobre a curadoria da plataforma,
+      entre em contato com o <strong>Núcleo de Economia Industrial (NEI)</strong> pelo e-mail
+      <a href="mailto:cimatec-ecoindustrial@fieb.org.br"><strong>cimatec-ecoindustrial@fieb.org.br</strong></a>.
+    </p>
+  </main>
+
+  <script src="js/config.js?v=20261204c"></script>
+  <script src="js/taxonomias.js?v=20261204c"></script>
+  <script src="js/dados-teste.js?v=20261204c"></script>
+  <script src="js/api.js?v=20261204c"></script>
+  <script src="js/layout.js?v=20261204c"></script>
+  <script>
+    montarLayout("sobre");
+    (function () {
+      const listaEl = document.getElementById("lista-glossario");
+      const buscaEl = document.getElementById("busca-glossario");
+      if (!listaEl || typeof GLOSSARIO_TERMOS === "undefined") return;
+      function extrairLocais(onde) {
+        return String(onde || "Geral")
+          .split(/,| e /i)
+          .map(s => s.trim())
+          .filter(Boolean);
+      }
+      function render(filtro) {
+        const q = (filtro || "").trim().toLowerCase();
+        const itens = GLOSSARIO_TERMOS.filter(g => !q || `${g.termo} ${g.categoria} ${g.onde} ${g.significado}`.toLowerCase().includes(q));
+        if (!itens.length) {
+          listaEl.innerHTML = '<p class="muted">Nenhum termo encontrado.</p>';
+          return;
+        }
+        const grupos = new Map();
+        itens.forEach(g => {
+          extrairLocais(g.onde).forEach(local => {
+            if (!grupos.has(local)) grupos.set(local, []);
+            grupos.get(local).push(g);
+          });
+        });
+        const locaisOrdenados = [...grupos.keys()].sort((a, b) => a.localeCompare(b, "pt-BR", { sensitivity: "base" }));
+        listaEl.innerHTML = locaisOrdenados.map(local => {
+          const termosOrd = [...grupos.get(local)].sort((a, b) => a.termo.localeCompare(b.termo, "pt-BR", { sensitivity: "base" }));
+          return `
+            <details class="filtro-acordeao"${q ? " open" : ""} style="border:1px solid var(--cor-borda);border-radius:10px;padding:6px 14px;background:#fff">
+              <summary class="filtro-acordeao-titulo" style="color:var(--cimatec-primary-2);font-weight:700;padding:8px 0">
+                <span>${esc(local)} (${termosOrd.length})</span>
+              </summary>
+              <div class="filtro-acordeao-corpo" style="display:grid;gap:10px;padding:8px 0 10px">
+                ${termosOrd.map(g => `
+                  <div class="card" style="padding:14px 18px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+                      <strong style="color:var(--cimatec-primary-2);font-size:1rem">${esc(g.termo)}</strong>
+                      <span class="tag">${esc(g.categoria)}</span>
+                    </div>
+                    <p style="margin:0;font-size:0.92rem">${esc(g.significado)}</p>
+                  </div>`).join("")}
+              </div>
+            </details>`;
+        }).join("");
+      }
+      render("");
+      if (buscaEl) buscaEl.addEventListener("input", () => render(buscaEl.value));
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início</title>
+  <meta name="description"
+    content="Base aberta de inteligência competitiva, mapeamento e conexão do ecossistema de startups, SENAI CIMATEC.">
+  <link rel="stylesheet" href="css/estilo.css?v=20261204c">
+</head>
+
+<body>
+  <main id="conteudo">
+    <section class="hero">
+      <div class="hero-poligono-fundo" aria-hidden="true"></div>
+      <div class="container hero-cimatec-grid">
+        <div class="hero-cimatec-texto">
+          <h1>
+            <span>INTELIGÊNCIA E CONEXÃO</span><br>
+            <strong id="hero-titulo">Base de inteligência e conexão do ecossistema de startups</strong>
+          </h1>
+          <p>Mapeamento estruturado por setor produtivo, maturidade tecnológica, porte e localização para conectar
+            startups à indústria, investidores e chamadas de fomento.</p>
+          <div class="hero-acoes">
+            <a class="botao botao-cimatec-clip" href="explorar.html">EXPLORAR DIRETÓRIO →</a>
+            <a class="botao botao-linha" href="cadastro.html">CREDENCIAR STARTUP</a>
+          </div>
+        </div>
+        <div class="hero-cimatec-painel" aria-label="Indicadores em tempo real do ecossistema">
+          <div class="indicadores" id="indicadores"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Últimas movimentações da base">
+      <span class="ticker-rotulo">Movimentações da base</span>
+      <span class="ticker-faixa" id="ticker"></span>
+    </div>
+
+    <section class="secao container">
+      <div class="secao-titulo">
+        <div class="titulo-cimatec-bloco">
+          <span class="rotulo-secao">Vitrine do ecossistema</span>
+          <h2><span>STARTUPS</span> EM DESTAQUE</h2>
+        </div>
+        <a href="explorar.html" class="botao botao-cimatec-azul botao-pequeno">VER TODAS AS STARTUPS
+          →</a>
+      </div>
+      <div class="grade-cards-quadrados" id="destaques"></div>
+    </section>
+
+    <section class="secao container" style="padding-top:0">
+      <div class="secao-titulo">
+        <div class="titulo-cimatec-bloco">
+          <span class="rotulo-secao">Inteligência de capital &amp; fomento</span>
+          <h2><span>FONTES DE CAPITAL</span> E PRÓXIMOS PRAZOS</h2>
+        </div>
+        <a href="dashboard.html" class="botao botao-linha botao-pequeno">ABRIR PAINEL COMPLETO →</a>
+      </div>
+      <div class="home-capital-kpis" id="home-capital-kpis"></div>
+      <div class="home-capital-grid">
+        <div class="card" id="home-fontes-estagio"></div>
+        <div class="card" id="home-proximos-prazos"></div>
+      </div>
+    </section>
+
+    <section class="secao secao-nevoa" style="margin-bottom:-64px">
+      <div class="container">
+        <div class="titulo-cimatec-bloco" style="margin-bottom:18px">
+          <span class="rotulo-secao">Níveis de acesso</span>
+          <h2><span>PLANOS DE</span> ACESSO À PLATAFORMA</h2>
+        </div>
+        <p class="muted" style="max-width:68ch;margin-bottom:24px">Compare o que está disponível gratuitamente no Plano Básico e os recursos completos liberados no Plano Premium.</p>
+        <div id="niveis"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js?v=20261204c"></script>
+  <script src="js/taxonomias.js?v=20261204c"></script>
+  <script src="js/dados-teste.js?v=20261204c"></script>
+  <script src="js/api.js?v=20261204c"></script>
+  <script src="js/layout.js?v=20261204c"></script>
+  <script src="js/pagina-inicio.js?v=20261204c"></script>
+</body>
+
+</html>

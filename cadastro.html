@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastrar startup</title>
+  <link rel="stylesheet" href="css/estilo.css?v=20261204c">
+</head>
+
+<body>
+  <main id="conteudo" class="secao container">
+    <h1>Cadastre sua startup</h1>
+    <p class="muted">Cinco etapas rápidas. Você pode salvar o rascunho e continuar depois.</p>
+
+    <div class="etapas" id="etapas"></div>
+
+    <div class="cadastro-grade">
+      <form class="card" id="form-cadastro" novalidate>
+
+        <!-- ETAPA 1 -->
+        <fieldset data-etapa="1" style="border:0;padding:0;margin:0">
+          <h2>Quem está cadastrando?</h2>
+          <p class="muted">Esses dados identificam a pessoa responsável pelo perfil. Não aparecem publicamente.</p>
+          <div class="linha-campos">
+            <div class="campo"><label for="respNome">Seu nome completo *</label><input id="respNome" required></div>
+            <div class="campo"><label for="respEmail">Seu e-mail *</label><input id="respEmail" type="email" required>
+            </div>
+          </div>
+          <div class="linha-campos">
+            <div class="campo"><label for="respCargo">Cargo na startup</label><input id="respCargo"
+                placeholder="Ex.: CEO, cofundador"></div>
+            <div class="campo"><label for="respCelular">Celular</label><input id="respCelular" type="tel"></div>
+          </div>
+          <div class="campo"><label for="respLinkedin">LinkedIn</label><input id="respLinkedin" type="url"
+              placeholder="https://linkedin.com/in/…"></div>
+          <label class="checkbox"><input type="checkbox" id="aceiteTermos" required> Li e concordo com os <a
+              href="sobre.html#termos" target="_blank">termos de uso</a> e a <a href="sobre.html#privacidade"
+              target="_blank">política de privacidade</a> *</label>
+          <label class="checkbox"><input type="checkbox" id="aceiteParceiros"> Quero receber oportunidades e benefícios
+            de parceiros (opcional)</label>
+        </fieldset>
+
+        <!-- ETAPA 2 -->
+        <fieldset data-etapa="2" class="oculto" style="border:0;padding:0;margin:0">
+          <h2>Sobre a startup</h2>
+          <div class="campo"><label for="nome">Nome da startup *</label><input id="nome" required></div>
+          <div class="campo">
+            <label for="descricao">O que ela faz? *</label>
+            <textarea id="descricao" required maxlength="280"
+              placeholder="Em uma ou duas frases: qual problema resolve e para quem."></textarea>
+            <small id="contador-desc">0/280</small>
+          </div>
+          <div class="linha-campos">
+            <div class="campo"><label for="setor">Setor *</label><select id="setor" required></select></div>
+            <div class="campo"><label for="anoFundacao">Ano de fundação</label><input id="anoFundacao" type="number"
+                min="1990" max="2030"></div>
+          </div>
+          <div class="linha-campos">
+            <div class="campo"><label for="cidade">Cidade *</label><input id="cidade" required
+                list="lista-cidades"><datalist id="lista-cidades"></datalist></div>
+            <div class="campo"><label for="uf">Estado *</label><select id="uf" required></select></div>
+          </div>
+          <div class="linha-campos">
+            <div class="campo"><label for="cnpj">CNPJ</label><input id="cnpj"
+                placeholder="00.000.000/0000-00"><small>Usado só para validar a empresa.</small></div>
+            <div class="campo"><label for="site">Site</label><input id="site" type="url" placeholder="https://"></div>
+          </div>
+        </fieldset>
+
+        <!-- ETAPA 3 -->
+        <fieldset data-etapa="3" class="oculto" style="border:0;padding:0;margin:0">
+          <h2>Marco Legal das Startups</h2>
+          <p class="muted">A Lei Complementar 182/2021 define quem é startup no Brasil. Marque o que se aplica à sua
+            empresa. Isso é uma autodeclaração.</p>
+          <label class="checkbox"><input type="checkbox" id="mlFaturamento"> Faturou até R$ 16 milhões no ano
+            anterior</label>
+          <label class="checkbox"><input type="checkbox" id="mlIdade"> Tem até 10 anos de CNPJ</label>
+          <label class="checkbox"><input type="checkbox" id="mlInovacao"> Usa modelo de negócio inovador (ou está no
+            Inova Simples)</label>
+          <p class="aviso" style="margin-top:16px">Não cumprir os três critérios não impede o cadastro, apenas o selo do
+            Marco Legal não aparece no perfil.</p>
+        </fieldset>
+
+        <!-- ETAPA 4 -->
+        <fieldset data-etapa="4" class="oculto" style="border:0;padding:0;margin:0">
+          <h2>Mais detalhes</h2>
+          <p class="muted">Esses campos enriquecem a ficha técnica da startup no diretório.</p>
+          <div class="linha-campos">
+            <div class="campo"><label for="estagio">Estágio</label><select id="estagio"></select></div>
+            <div class="campo"><label for="modelo">Modelo de negócio</label><select id="modelo"></select></div>
+          </div>
+          <div class="linha-campos">
+            <div class="campo"><label for="publico">Público-alvo</label><select id="publico"></select></div>
+            <div class="campo"><label for="tamanhoTime">Tamanho do time</label><select id="tamanhoTime"></select></div>
+          </div>
+          <div class="linha-campos">
+            <div class="campo"><label for="investimento">Investimento recebido</label><select
+                id="investimento"></select></div>
+            <div class="campo"><label for="email">E-mail público de contato</label><input id="email" type="email"></div>
+          </div>
+          <div class="campo"><label>Tecnologias que usa</label>
+            <div class="opcoes-check" id="tecnologias"></div>
+          </div>
+        </fieldset>
+
+        <!-- ETAPA 5 -->
+        <fieldset data-etapa="5" class="oculto" style="border:0;padding:0;margin:0">
+          <h2>Revise e envie</h2>
+          <p class="muted">Depois de enviar, o perfil passa por moderação antes de ficar público.</p>
+          <div id="revisao"></div>
+        </fieldset>
+
+        <p class="aviso oculto" id="erro-etapa"></p>
+
+        <div class="navegacao-etapas">
+          <button type="button" class="botao botao-linha" id="voltar">← Voltar</button>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="botao botao-linha" id="salvar-rascunho">Salvar rascunho</button>
+            <button type="button" class="botao" id="avancar">Continuar →</button>
+          </div>
+        </div>
+      </form>
+
+      <aside class="card">
+        <h3>Seu perfil</h3>
+        <p style="margin:0 0 6px"><strong id="pct">0%</strong> completo</p>
+        <div class="barra">
+          <div id="barra" style="width:0%"></div>
+        </div>
+        <p style="margin-top:16px">Nível atual: <span id="nivel-atual">-</span></p>
+        <ul class="muted" style="padding-left:18px;font-size:.9rem" id="dicas"></ul>
+      </aside>
+    </div>
+
+    <div class="card oculto" id="enviado" style="text-align:center">
+      <h2>Cadastro enviado ✓</h2>
+      <p class="muted">Seu perfil está em moderação. Você recebe um e-mail quando ele for publicado.</p>
+      <a class="botao" href="explorar.html">Ir para a vitrine</a>
+    </div>
+  </main>
+
+  <script src="js/config.js?v=20261204c"></script>
+  <script src="js/taxonomias.js?v=20261204c"></script>
+  <script src="js/dados-teste.js?v=20261204c"></script>
+  <script src="js/api.js?v=20261204c"></script>
+  <script src="js/layout.js?v=20261204c"></script>
+  <script src="js/pagina-cadastro.js?v=20261204c"></script>
+</body>
+
+</html>

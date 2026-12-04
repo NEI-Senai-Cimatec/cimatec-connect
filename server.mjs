@@ -144,6 +144,10 @@ async function resolveSession(req) {
 async function handleApi(req, res, urlObj) {
   const pathname = urlObj.pathname;
 
+  if (req.method === "GET" && pathname === "/api/ping") {
+    return sendJson(res, 200, { ok: true });
+  }
+
   if (req.method === "GET" && pathname === "/api/health") {
     const [db] = await sql`SELECT 1 AS ok, current_database() AS db`;
     const authResp = await fetch(NEON_AUTH_JWKS_URL);

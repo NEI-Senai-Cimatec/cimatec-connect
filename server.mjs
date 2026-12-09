@@ -287,6 +287,94 @@ async function handleApi(req, res, urlObj) {
     return sendJson(res, 200, { ok: true }, setCookies.length ? { "Set-Cookie": setCookies } : {});
   }
 
+  if (req.method === "POST" && pathname === "/api/auth/forgot-password") {
+    const body = await readBody(req);
+    const email = (body.email || "").trim().toLowerCase();
+    if (!email) return sendJson(res, 400, { error: "Informe seu e-mail." });
+    const redirectTo = `${originOf(req)}/login.html?acao=redefinir-senha`;
+    const r = await fetch(`${NEON_AUTH_BASE_URL}/request-password-reset`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Origin": originOf(req) },
+      body: JSON.stringify({ email, redirectTo })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      return sendJson(res, r.status, { error: data?.message || "Não foi possível enviar o e-mail de recuperação." });
+    }
+    return sendJson(res, 200, { ok: true, message: "Se o e-mail estiver cadastrado, você receberá as instruções de recuperação." });
+  }
+
+  if (req.method === "POST" && pathname === "/api/auth/reset-password") {
+    const body = await readBody(req);
+    const token = (body.token || "").trim();
+    const newPassword = body.novaSenha || "";
+    if (!token || newPassword.length < 8) {
+      return sendJson(res, 400, { error: "Token inválido ou senha com menos de 8 caracteres." });
+    }
+    const r = await fetch(`${NEON_AUTH_BASE_URL}/reset-password`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Origin": originOf(req) },
+      body: JSON.stringify({ newPassword, token })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      return sendJson(res, r.status, { error: data?.message || "Não foi possível redefinir a senha. Solicite um novo link." });
+    }
+    return sendJson(res, 200, { ok: true });
+  }
+
+  if (req.method === "POST" && pathname === "/api/auth/change-password") {
+    const sessao = await resolveSession(req);
+    if (!sessao) {
+      return sendJson(res, 401, { error: "Você precisa estar logado para alterar sua senha." });
+    }
+    const body = await readBody(req);
+    const currentPassword = body.senhaAtual || "";
+    const newPassword = body.novaSenha || "";
+    if (!currentPassword || newPassword.length < 8) {
+      return sendJson(res, 400, { error: "Informe a senha atual e uma nova senha com no mínimo 8 caracteres." });
+    }
+    const r = await fetch(`${NEON_AUTH_BASE_URL}/change-password`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Origin": originOf(req),
+        "Cookie": req.headers.cookie || ""
+      },
+      body: JSON.stringify({ currentPassword, newPassword, revokeOtherSessions: false })
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      return sendJson(res, r.status, { error: data?.message || "Senha atual incorreta ou erro ao alterar senha." });
+    }
+    const setCookies = adaptSetCookiesForLocal(r.headers.getSetCookie?.() || [], req);
+    return sendJson(res, 200, { ok: true }, setCookies.length ? { "Set-Cookie": setCookies } : {});
+  }
+
+  if (req.method === "POST" && pathname === "/api/contato") {
+    const body = await readBody(req);
+    const nome = (body.nome || "").trim();
+    const email = (body.email || "").trim();
+    const mensagem = (body.mensagem || "").trim();
+    if (!nome || !email || !mensagem) {
+      return sendJson(res, 400, { error: "Preencha nome, e-mail e mensagem." });
+    }
+    try {
+      await sql`
+        INSERT INTO public.audit_logs (acao, entidade, entidade_id, depois)
+        VALUES ('CONTATO_INSTITUCIONAL', 'contato', ${email.slice(0, 120)}, ${JSON.stringify({
+          nome: nome.slice(0, 120),
+          empresa: (body.empresa || "").slice(0, 120),
+          perfil: (body.perfil || "Startup").slice(0, 40),
+          email: email.slice(0, 120),
+          telefone: (body.telefone || "").slice(0, 40),
+          mensagem: mensagem.slice(0, 2000)
+        })}::jsonb)
+      `;
+    } catch { /* fallback silencioso caso audit_logs não aceite ator_id null */ }
+    return sendJson(res, 201, { ok: true });
+  }
+
   if (req.method === "GET" && pathname === "/api/dev/usuarios") {
     const sessao = await resolveSession(req);
     if (!sessao || sessao.nivel !== "desenvolvedor") {

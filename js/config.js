@@ -5,7 +5,7 @@
 const CONFIG = {
   nomeSite: "CIMATEC Connect",
   subtituloInstitucional: "NEI · SENAI CIMATEC",
-  slogan: "Plataforma de inteligência e conexão do ecossistema de startups",
+  slogan: "Inteligência e conexão do ecossistema de inovação",
   descricaoRodape: "Projeto piloto da plataforma de mapeamento, inteligência competitiva e conexão entre startups, investidores, indústria e instituições de fomento.",
   emailContato: "cimatec-ecoindustrial@fieb.org.br",
   emailDpo: "dpo@fieb.org.br",

@@ -31,6 +31,11 @@ function diasRestantes(iso) {
 }
 
 function abrirDetalhesOportunidade(id) {
+  if (!API.podeVerOportunidadesOrganizacoes()) {
+    const destino = "oportunidades.html" + (id ? `#op-${id}` : "");
+    location.href = "login.html?voltar=" + encodeURIComponent(destino);
+    return;
+  }
   const o = API.buscarOportunidade(id);
   if (!o) return;
 
@@ -274,5 +279,13 @@ atualizar();
 
 if (location.hash && location.hash.startsWith("#op-")) {
   const idHash = location.hash.replace("#op-", "");
-  abrirDetalhesOportunidade(idHash);
+  if (API.podeVerOportunidadesOrganizacoes()) {
+    abrirDetalhesOportunidade(idHash);
+  } else {
+    const cardAlvo = document.getElementById(`op-${idHash}`);
+    if (cardAlvo) {
+      cardAlvo.scrollIntoView({ behavior: "smooth", block: "center" });
+      cardAlvo.focus({ preventScroll: true });
+    }
+  }
 }

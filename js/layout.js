@@ -13,7 +13,7 @@
   document.head.appendChild(link);
 })();
 
-const LOGO_CIMATEC_URL = "assets/cimatec_connect.jpeg";
+const LOGO_CIMATEC_URL = "assets/cimatec_connect.png";
 const LOGO_SELO_CIMATEC_URL = "assets/logo-cimatec.png";
 const LOGO_SELO_SHARKTANK_URL = "assets/logo-shark-tank-brasil.png";
 
@@ -66,7 +66,8 @@ function avatarLogo(s, tamanho = "") {
   const dominio = extrairDominio(s.site);
   const urlLogo = s.logo || (dominio ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(dominio)}&sz=128` : "");
   if (!urlLogo) return fallback;
-  return `<div class="avatar-logo-wrap ${tamanho}">
+  const classeFundo = s.logoFundoEscuro ? " avatar-logo-escuro" : "";
+  return `<div class="avatar-logo-wrap ${tamanho}${classeFundo}">
     <img class="avatar-logo-img" src="${esc(urlLogo)}" alt="Logo ${esc(s.nome)}" loading="lazy" onerror="this.parentElement.outerHTML=this.dataset.fallback" data-fallback="${esc(fallback)}">
   </div>`;
 }
@@ -125,44 +126,49 @@ function botaoInfoTooltip(titulo, itensOuHtml, direcao = "auto") {
 function badgesDiferenciais(s) {
   const itens = [];
   if (s.cimatec) {
-    itens.push(`<span class="badge-diferencial-logo badge-cimatec-logo" title="Startup presente no SENAI CIMATEC" aria-label="Presente no SENAI CIMATEC"><img src="${LOGO_SELO_CIMATEC_URL}" alt="SENAI CIMATEC"></span>`);
+    itens.push(`<span class="badge-diferencial-logo badge-cimatec-logo" title="Comunidade CIMATEC Startups" aria-label="Comunidade CIMATEC Startups"><img src="${LOGO_SELO_CIMATEC_URL}" alt="CIMATEC Startups"></span>`);
   }
   if (s.sharkTank) {
     itens.push(`<span class="badge-diferencial-logo badge-sharktank-logo" title="Participante Shark Tank Brasil" aria-label="Shark Tank Brasil"><img src="${LOGO_SELO_SHARKTANK_URL}" alt="Shark Tank Brasil"></span>`);
   }
-  return itens.length ? `<span class="badges-diferenciais">${itens.join("")}</span>` : "";
+  return itens.length ? `<div class="badges-diferenciais-icones">${itens.join("")}</div>` : "";
 }
 
-// Card de startup compacto e quadrado, com logo da empresa, diferenciais e tags coloridas por modelo/estágio
+// Card de startup limpo e organizado: logo + nome + ícones CIMATEC/Shark Tank, local, descrição, tags e botão Ver Startup
 function cardStartup(s, indice = 0) {
-  const atraso = (indice % 4) * 110;
+  const atraso = (indice % 4) * 90;
   const path = typeof location !== "undefined" ? location.pathname : "";
   const abreModalLocal = /(explorar|index)\.html$/i.test(path) || path === "" || /\/$/.test(path);
   const href = `explorar.html?abrir=${encodeURIComponent(s.slug)}`;
-  const modeloClasse = s.modelo ? `tag-modelo-${esc(s.modelo)}` : "";
-  const estagioClasse = s.estagio ? `tag-estagio-${esc(s.estagio)}` : "";
+  const localTexto = `${esc(s.cidade)}, ${esc(s.uf)}${s.anoFundacao ? ` · ${esc(s.anoFundacao)}` : ""}`;
+  const setorNome = s.setor === "nao-informado" ? "Setor não informado" : nomeDe("setores", s.setor);
+
   const conteudo = `
-      <div class="card-quadrado-topo">
-        ${avatarLogo(s)}
-      </div>
-      <div class="card-quadrado-corpo">
-        <div class="card-titulo-linha">
-          <h3>${esc(s.nome)}</h3>
-          ${badgesDiferenciais(s)}
+      <div class="card-startup-cabecalho">
+        <div class="card-startup-identidade">
+          ${avatarLogo(s)}
+          <div class="card-startup-nome-bloco">
+            <h3>${esc(s.nome)}</h3>
+            <p class="card-quadrado-local">${localTexto}</p>
+          </div>
         </div>
-        <p class="card-quadrado-local">${esc(s.cidade)} · ${esc(s.uf)}${s.anoFundacao ? ` · Fundada em ${esc(s.anoFundacao)}` : ""}</p>
+        ${badgesDiferenciais(s)}
+      </div>
+      <div class="card-quadrado-corpo card-startup-corpo">
         <p class="card-quadrado-desc">${esc(s.descricao)}</p>
       </div>
-      <div class="card-quadrado-rodape">
-        <span class="tag tag-cinza">${s.setor === "nao-informado" ? "Setor não encontrado" : esc(nomeDe("setores", s.setor))}</span>
-        ${s.modelo ? `<span class="tag ${s.modelo === "nao-informado" ? "tag-cinza" : modeloClasse}">${s.modelo === "nao-informado" ? "Modelo não encontrado" : esc(nomeDe("modelos", s.modelo))}</span>` : ""}
-        ${s.estagio ? `<span class="tag ${s.estagio === "nao-informado" ? "tag-cinza" : estagioClasse}">${s.estagio === "nao-informado" ? "Estágio não encontrado" : esc(nomeDe("estagios", s.estagio))}</span>` : ""}
+      <div class="card-quadrado-rodape card-startup-rodape">
+        <div class="card-startup-tags">
+          <span class="tag-pill">${esc(setorNome)}</span>
+          ${s.estagio && s.estagio !== "nao-informado" ? `<span class="tag-pill">${esc(nomeDe("estagios", s.estagio))}</span>` : ""}
+        </div>
+        <span class="botao-ver-startup">Ver Startup →</span>
       </div>`;
 
   if (abreModalLocal) {
-    return `<article class="card-quadrado card-startup card-clicavel revelar-scroll" style="--atraso-anim:${atraso}ms" data-startup-slug="${esc(s.slug)}" tabindex="0" role="button" aria-label="Ver detalhes de ${esc(s.nome)}">${conteudo}</article>`;
+    return `<article class="card-quadrado card-startup card-clicavel" data-startup-slug="${esc(s.slug)}" tabindex="0" role="button" aria-label="Ver detalhes de ${esc(s.nome)}">${conteudo}</article>`;
   }
-  return `<a class="card-quadrado card-startup revelar-scroll" style="--atraso-anim:${atraso}ms" href="${href}" data-startup-slug="${esc(s.slug)}">${conteudo}</a>`;
+  return `<a class="card-quadrado card-startup" href="${href}" data-startup-slug="${esc(s.slug)}">${conteudo}</a>`;
 }
 
 function blocoRestritoHtml(conteudoHtml, titulo = "Disponível no Plano Premium") {
@@ -272,17 +278,17 @@ function abrirDetalhesStartup(slug) {
   const oportunidadesConteudo = `
       ${oportunidades.length
       ? oportunidades.map(o => {
-          const motivos = typeof API.explicarAfinidadeOportunidade === "function"
-            ? API.explicarAfinidadeOportunidade(s, o)
-            : [];
-          return `<div style="margin:10px 0">
+        const motivos = typeof API.explicarAfinidadeOportunidade === "function"
+          ? API.explicarAfinidadeOportunidade(s, o)
+          : [];
+        return `<div style="margin:10px 0">
             <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
               <a href="oportunidades.html#op-${o.id}" style="min-width:0"><strong>${esc(o.titulo)}</strong></a>
               ${motivos.length ? botaoInfoTooltip("Motivo da seleção", motivos.map(m => esc(m)), "esq") : ""}
             </div>
             <small class="muted">${esc(o.fonte || o.organizacao || "")} · ${o.fluxoContinuo ? "Fluxo contínuo" : "Prazo: " + formatarData(o.prazo)}</small>
           </div>`;
-        }).join("")
+      }).join("")
       : '<p class="muted" style="margin:0">Nenhuma oportunidade aberta para este recorte no momento.</p>'}`;
 
   const contatoConteudo = `
@@ -300,21 +306,20 @@ function abrirDetalhesStartup(slug) {
         ${!ehPremium ? `
           <div class="card" style="background:var(--nevoa);margin-bottom:16px">
             <h3 style="margin-top:0">${API.nivelAcesso() === "convidado" ? "Acesso Convidado" : "Plano Básico"}</h3>
-            <p class="muted" style="font-size:0.86rem;margin-bottom:10px">${
-              API.nivelAcesso() === "convidado"
-                ? "Faça login para liberar Organizações e Oportunidades (Básico) ou assine o Plano Premium para visualizar ficha técnica e contatos completos."
-                : "No Plano Básico você visualiza Organizações e Oportunidades. O Plano Premium desbloqueia ficha técnica, oportunidades compatíveis e contato institucional."
-            }</p>
+            <p class="muted" style="font-size:0.86rem;margin-bottom:10px">${API.nivelAcesso() === "convidado"
+        ? "Faça login para liberar Organizações e Oportunidades (Básico) ou assine o Plano Premium para visualizar ficha técnica e contatos completos."
+        : "No Plano Básico você visualiza Organizações e Oportunidades. O Plano Premium desbloqueia ficha técnica, oportunidades compatíveis e contato institucional."
+      }</p>
             <a class="botao botao-pequeno" href="${API.nivelAcesso() === "convidado" ? "login.html?voltar=" + encodeURIComponent(location.pathname.split("/").pop() || "index.html") : "sobre.html"}">${API.nivelAcesso() === "convidado" ? "Entrar ou criar conta" : "Saiba mais sobre o Premium"}</a>
           </div>` : ""}
         <div class="card" style="margin-top:16px">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
             <h3 style="margin:0">Oportunidades compatíveis</h3>
             ${botaoInfoTooltip("Como selecionamos as oportunidades", [
-              "<strong>Setor produtivo:</strong> editais cujo escopo inclui o setor da startup ou são multissetoriais.",
-              "<strong>Abrangência / UF:</strong> chamadas nacionais, internacionais ou específicas do estado (UF) da empresa.",
-              "<strong>Estágio de maturidade:</strong> oportunidades aderentes à fase operacional atual da startup."
-            ], "esq-baixo")}
+        "<strong>Setor produtivo:</strong> editais cujo escopo inclui o setor da startup ou são multissetoriais.",
+        "<strong>Abrangência / UF:</strong> chamadas nacionais, internacionais ou específicas do estado (UF) da empresa.",
+        "<strong>Estágio de maturidade:</strong> oportunidades aderentes à fase operacional atual da startup."
+      ], "esq-baixo")}
           </div>
           ${blocoRestritoHtml(oportunidadesConteudo, "Disponível no Plano Premium")}
         </div>
@@ -362,12 +367,19 @@ function ativarAnimacaoScroll(escopo = document) {
         }
       });
     }, {
-      threshold: 0.22,
-      rootMargin: "0px 0px -22% 0px"
+      threshold: 0.02,
+      rootMargin: "0px 0px 140px 0px"
     });
   }
 
-  elementos.forEach(el => observadorScroll.observe(el));
+  elementos.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 140) {
+      el.classList.add("visivel");
+    } else {
+      observadorScroll.observe(el);
+    }
+  });
 }
 
 function ordenarItensAlfabeticamente(itens) {
@@ -428,14 +440,14 @@ function montarLayout(paginaAtiva) {
     desenvolvedor: "Desenvolvedor"
   };
 
-  const links = [
-    ["index.html", "Início", "inicio"],
-    ["dashboard.html", "Dashboard", "dashboard"],
-    ["explorar.html", "Explorar", "explorar"],
+  const explorarAtivo = ["dashboard", "explorar", "oportunidades", "organizacoes"].includes(paginaAtiva);
+  const subLinksExplorar = [
+    ["dashboard.html", "Ecossistema", "dashboard"],
+    ["explorar.html", "Startups", "explorar"],
     ["oportunidades.html", "Oportunidades", "oportunidades"],
-    ["organizacoes.html", "Organizações", "organizacoes"],
-    ["sobre.html", "Sobre", "sobre"]
+    ["organizacoes.html", "Organizações", "organizacoes"]
   ];
+  const iconePremiumSvg = `<svg class="icone-premium" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 18h18v2H3v-2Zm0-2 2-9 4.5 3.5L12 5l2.5 5.5L19 7l2 9H3Z"/></svg>`;
   const cabecalho = document.createElement("header");
   cabecalho.className = "cabecalho";
   cabecalho.innerHTML = `
@@ -445,25 +457,43 @@ function montarLayout(paginaAtiva) {
     <div class="container cabecalho-linha">
       <div class="marca-bloco">
         <a class="logo-cimatec-wrap" href="index.html" aria-label="CIMATEC Connect">
-          <img class="logo-cimatec-img" src="${LOGO_CIMATEC_URL}" alt="CIMATEC Connect" width="154" height="48">
+          <img class="logo-cimatec-img" src="${LOGO_CIMATEC_URL}" alt="CIMATEC Connect" width="86" height="48">
         </a>
         <span class="marca-divisor" aria-hidden="true"></span>
         <a class="logo" href="index.html">
           <span class="logo-barra" aria-hidden="true"></span>
           <span class="logo-texto-bloco">
             <span class="logo-titulo">${esc(CONFIG.nomeSite)}</span>
-            <span class="logo-sub" translate="no">ECOSSISTEMA DE INOVAÇÃO</span>
           </span>
         </a>
       </div>
       <button class="menu-botao" aria-label="Abrir menu" aria-expanded="false">☰</button>
       <nav class="menu">
-        ${links.map(([href, texto, id]) => `<a href="${href}" class="${id === paginaAtiva ? "ativo" : ""}">${texto}</a>`).join("")}
+        <a href="index.html" class="${paginaAtiva === "inicio" ? "ativo" : ""}">Início</a>
+        <div class="menu-dropdown">
+          <button type="button" class="menu-dropdown-btn${explorarAtivo ? " ativo" : ""}" aria-expanded="false" aria-haspopup="true">
+            Explorar <span class="menu-seta" aria-hidden="true">▾</span>
+          </button>
+          <div class="menu-dropdown-lista" role="menu">
+            ${subLinksExplorar.map(([href, texto, id]) => `<a role="menuitem" href="${href}" class="${id === paginaAtiva ? "ativo" : ""}">${texto}</a>`).join("")}
+          </div>
+        </div>
+        <a href="sobre.html" class="${paginaAtiva === "sobre" ? "ativo" : ""}">Sobre</a>
         ${API.ehDesenvolvedor() ? `<a href="moderacao.html" class="${paginaAtiva === "moderacao" ? "ativo" : ""}">Painel Dev</a>` : ""}
         ${usuario
-      ? `<span class="selo-acesso-topo selo-acesso-${esc(nivelAtual)}" title="Nível de acesso atual">${esc(nomesNiveis[nivelAtual] || nivelAtual)}</span>
-             <a href="#" id="botao-sair" class="botao botao-linha botao-pequeno">Sair (${esc((usuario.nome || "").trim().split(/\s+/)[0] || usuario.nome)})</a>`
-      : `<a href="login.html" class="botao botao-linha botao-pequeno">Entrar</a>`}
+      ? `<div class="usuario-menu">
+               <button type="button" class="usuario-menu-btn" aria-expanded="false" aria-haspopup="true">
+                 <span class="selo-acesso-topo selo-acesso-${esc(nivelAtual)}">${esc(nomesNiveis[nivelAtual] || nivelAtual)}</span>
+                 <span class="usuario-menu-nome">${esc((usuario.nome || "").trim().split(/\s+/)[0] || usuario.nome)}</span>
+                 <span class="menu-seta" aria-hidden="true">▾</span>
+               </button>
+               <div class="usuario-menu-lista" role="menu">
+                 <div class="usuario-menu-email">${esc(usuario.email || "")}</div>
+                 <a role="menuitem" href="login.html?acao=alterar-senha">Alterar senha</a>
+                 <a role="menuitem" href="#" id="botao-sair" class="usuario-menu-sair">Sair</a>
+               </div>
+             </div>`
+      : `<a href="login.html" class="botao botao-linha botao-pequeno botao-login-premium">${iconePremiumSvg}<span>Login Premium</span></a>`}
         <a href="cadastro.html" class="botao botao-pequeno botao-cta-topo">Cadastrar startup</a>
       </nav>
     </div>`;
@@ -476,6 +506,48 @@ function montarLayout(paginaAtiva) {
     const aberto = cabecalho.classList.toggle("menu-aberto");
     botaoMenu.setAttribute("aria-expanded", aberto);
   });
+  const dropdown = cabecalho.querySelector(".menu-dropdown");
+  const dropdownBtn = cabecalho.querySelector(".menu-dropdown-btn");
+  if (dropdown && dropdownBtn) {
+    dropdownBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      const aberto = dropdown.classList.toggle("aberto");
+      dropdownBtn.setAttribute("aria-expanded", aberto);
+    });
+    document.addEventListener("click", e => {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove("aberto");
+        dropdownBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        dropdown.classList.remove("aberto");
+        dropdownBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+  const userMenu = cabecalho.querySelector(".usuario-menu");
+  const userMenuBtn = cabecalho.querySelector(".usuario-menu-btn");
+  if (userMenu && userMenuBtn) {
+    userMenuBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      const aberto = userMenu.classList.toggle("aberto");
+      userMenuBtn.setAttribute("aria-expanded", aberto);
+    });
+    document.addEventListener("click", e => {
+      if (!userMenu.contains(e.target)) {
+        userMenu.classList.remove("aberto");
+        userMenuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        userMenu.classList.remove("aberto");
+        userMenuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
   const sair = cabecalho.querySelector("#botao-sair");
   if (sair) sair.addEventListener("click", async e => { e.preventDefault(); await API.sair(); location.href = "index.html"; });
 
@@ -572,7 +644,7 @@ function montarLayout(paginaAtiva) {
       <div class="rodape-col-equipe">
         <span class="rodape-col-titulo">Realização &amp; Curadoria</span>
         <p class="rodape-nei-mini"><strong>SENAI CIMATEC</strong><br>Superintendência de Planejamento e Novos Negócios: André Souza Oliveira</p>
-        <p class="rodape-nei-mini"><strong>Núcleo de Economia Industrial (NEI)</strong><br>Resp. técnico: Mabel Diz Marques Mota<br>Curadoria: Mabel Diz Marques Mota, Raphael de Oliveira Silva, Yuri Conrado Dantas, Felipe Dourado Figueiroa</p>
+        <p class="rodape-nei-mini"><strong>Núcleo de Economia Industrial (NEI)</strong><br>Resp. técnico: Mabel Diz Marques Mota<br>Curadoria: Mabel Diz Marques Mota, Felipe Dourado Figueiroa, Yuri Conrado Dantas, Raphael de Oliveira Silva</p>
       </div>
     </div>
 

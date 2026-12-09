@@ -1,49 +1,54 @@
-// Página inicial: indicadores, movimentações, cards quadrados com animação visível ao rolar e selos
+// Página inicial: indicadores, ticker de oportunidades, vitrine de 8 startups, capital, planos e contato
 montarLayout("inicio");
 document.getElementById("hero-titulo").textContent = CONFIG.slogan;
 
 const ind = API.indicadores();
 document.getElementById("indicadores").innerHTML = [
-  [ind.total, "startups mapeadas na base"],
-  [ind.paises, ind.paises === 1 ? "país presente na base" : "países presentes na base"],
-  [ind.estados, "estados brasileiros atendidos"],
-  [ind.setores, "setores produtivos cobertos"]
+  [ind.total.toLocaleString("pt-BR"), "startups mapeadas"],
+  [ind.organizacoes.toLocaleString("pt-BR"), "organizações mapeadas"],
+  [ind.paises.toLocaleString("pt-BR"), ind.paises === 1 ? "país representado" : "países representados"],
+  [ind.setores.toLocaleString("pt-BR"), "setores produtivos"]
 ].map(([numero, texto]) =>
   `<div class="indicador"><strong>${numero}</strong><span>${texto}</span></div>`
 ).join("");
 
-const ultimas = API.ultimasAtualizacoes(12);
-const itensTicker = ultimas.map(s =>
-  `<a href="explorar.html?abrir=${encodeURIComponent(s.slug)}" data-startup-slug="${esc(s.slug)}">${esc(s.nome)} <span class="muted">(${esc(s.uf)}) · ${tempoAtras(s.atualizadoEm)}</span></a>`).join("");
-document.getElementById("ticker").innerHTML = itensTicker + itensTicker;
+const oportunidadesTicker = API.listarOportunidades().slice(0, 14);
+const itensTicker = oportunidadesTicker.map(o =>
+  `<a href="oportunidades.html#op-${o.id}">${esc(o.titulo)}</a>`
+).join("");
+const tickerEl = document.getElementById("ticker");
+if (tickerEl) {
+  tickerEl.innerHTML = itensTicker ? (itensTicker + itensTicker) : '<span class="muted">Nenhuma oportunidade aberta no momento.</span>';
+}
 
 const destaques = API.listarStartups()
   .filter(s => s.cimatec || s.sharkTank)
   .sort((a, b) => {
-    const peso = x => (x.cimatec && x.sharkTank ? 3 : x.cimatec ? 2 : 1);
+    const peso = x => (x.cimatec && x.sharkTank ? 4 : x.cimatec && x.logo ? 3 : x.cimatec ? 2 : 1);
     return peso(b) - peso(a);
-  });
+  })
+  .slice(0, 8);
+
 const destaquesEl = document.getElementById("destaques");
 destaquesEl.innerHTML = destaques.length
   ? destaques.map((s, idx) => cardStartup(s, idx)).join("")
   : '<p class="vazio">Nenhuma startup em destaque no momento.</p>';
 
-[destaquesEl, document.getElementById("ticker")].forEach(el => {
-  if (!el) return;
-  el.addEventListener("click", e => {
+if (destaquesEl) {
+  destaquesEl.addEventListener("click", e => {
     const item = e.target.closest("[data-startup-slug]");
     if (!item) return;
     e.preventDefault();
     abrirDetalhesStartup(item.dataset.startupSlug);
   });
-  el.addEventListener("keydown", e => {
+  destaquesEl.addEventListener("keydown", e => {
     if (e.key !== "Enter" && e.key !== " ") return;
     const item = e.target.closest("[data-startup-slug]");
     if (!item) return;
     e.preventDefault();
     abrirDetalhesStartup(item.dataset.startupSlug);
   });
-});
+}
 
 const cap = API.resumoCapital();
 const kpisEl = document.getElementById("home-capital-kpis");
@@ -108,7 +113,7 @@ if (prazosEl) {
 }
 
 document.getElementById("niveis").innerHTML = `
-  <table class="tabela-planos revelar-scroll" aria-label="Planos de acesso à plataforma">
+  <table class="tabela-planos" aria-label="Planos de acesso à plataforma">
     <thead>
       <tr>
         <th style="width:24%">Plano</th>
@@ -128,5 +133,41 @@ document.getElementById("niveis").innerHTML = `
         </tr>`).join("")}
     </tbody>
   </table>`;
+
+const formContato = document.getElementById("form-contato-home");
+if (formContato) {
+  formContato.addEventListener("submit", async e => {
+    e.preventDefault();
+    const btn = document.getElementById("ct-enviar");
+    const fb = document.getElementById("ct-feedback");
+    const orig = btn.textContent;
+    fb.classList.add("oculto");
+    fb.classList.remove("erro", "sucesso");
+    btn.disabled = true;
+    btn.textContent = "ENVIANDO...";
+    try {
+      const perfil = formContato.querySelector('input[name="ct-perfil"]:checked')?.value || "Startup";
+      await API.enviarContato({
+        nome: document.getElementById("ct-nome").value.trim(),
+        empresa: document.getElementById("ct-empresa").value.trim(),
+        perfil,
+        email: document.getElementById("ct-email").value.trim(),
+        telefone: document.getElementById("ct-telefone").value.trim(),
+        mensagem: document.getElementById("ct-mensagem").value.trim()
+      });
+      fb.textContent = "Mensagem enviada com sucesso! Nossa equipe responderá em até cinco dias úteis.";
+      fb.classList.add("sucesso");
+      fb.classList.remove("oculto");
+      formContato.reset();
+    } catch (err) {
+      fb.textContent = err.message || "Não foi possível enviar sua mensagem.";
+      fb.classList.add("erro");
+      fb.classList.remove("oculto");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = orig;
+    }
+  });
+}
 
 ativarAnimacaoScroll(document);

@@ -5,15 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Entrar ou Cadastrar</title>
-  <link rel="stylesheet" href="css/estilo.css?v=20261204c">
+  <link rel="stylesheet" href="css/estilo.css?v=20261209f">
 </head>
 
 <body>
   <main id="conteudo" class="secao container" style="max-width:520px">
     <div class="card">
-      <div style="display:flex;gap:8px;margin-bottom:18px">
-        <button type="button" class="botao botao-pequeno" id="tab-entrar">Entrar</button>
+      <div id="abas-auth" style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap">
+        <button type="button" class="botao botao-pequeno" id="tab-entrar">Login Premium</button>
         <button type="button" class="botao botao-linha botao-pequeno" id="tab-criar">Criar conta</button>
+        <button type="button" class="botao botao-linha botao-pequeno oculto" id="tab-alterar-senha">Alterar senha</button>
       </div>
 
       <form id="form-login">
@@ -22,16 +23,58 @@
             autocomplete="email"></div>
         <div class="campo"><label for="l-senha">Senha *</label><input id="l-senha" type="password" required
             autocomplete="current-password"></div>
+        <div style="text-align:right;margin:-6px 0 14px">
+          <a href="#" id="link-esqueci-senha" style="font-size:0.86rem;font-weight:600">Esqueci minha senha</a>
+        </div>
         <p class="aviso aviso-erro oculto" id="l-erro"></p>
-        <button type="submit" id="btn-entrar-submit" class="botao" style="width:100%">Entrar</button>
+        <button type="submit" id="btn-entrar-submit" class="botao" style="width:100%">Login Premium</button>
+      </form>
+
+      <form id="form-recuperar-senha" class="oculto">
+        <h1 style="font-size:1.5rem;margin-top:0">Recuperar senha</h1>
+        <p class="muted" style="font-size:0.88rem">Informe seu e-mail cadastrado para enviarmos as instruções de redefinição de senha.</p>
+        <div class="campo"><label for="r-email">E-mail *</label><input id="r-email" type="email" required autocomplete="email"></div>
+        <p class="aviso aviso-erro oculto" id="r-erro"></p>
+        <p class="aviso oculto" id="r-sucesso" style="background:#ECFDF5;border-color:#A7F3D0;color:#065F46"></p>
+        <button type="submit" id="btn-recuperar-submit" class="botao" style="width:100%">Enviar link de recuperação</button>
+        <div style="text-align:center;margin-top:12px">
+          <a href="#" id="link-voltar-login" style="font-size:0.86rem;font-weight:600">← Voltar para o login</a>
+        </div>
+      </form>
+
+      <form id="form-redefinir-senha" class="oculto">
+        <h1 style="font-size:1.5rem;margin-top:0">Definir nova senha</h1>
+        <p class="muted" style="font-size:0.88rem">Crie uma nova senha para acessar sua conta.</p>
+        <div class="campo"><label for="rd-senha">Nova senha (mín. 8 caracteres) *</label><input id="rd-senha" type="password" minlength="8" required autocomplete="new-password"></div>
+        <div class="campo"><label for="rd-confirmar">Confirmar nova senha *</label><input id="rd-confirmar" type="password" minlength="8" required autocomplete="new-password"></div>
+        <p class="aviso aviso-erro oculto" id="rd-erro"></p>
+        <p class="aviso oculto" id="rd-sucesso" style="background:#ECFDF5;border-color:#A7F3D0;color:#065F46"></p>
+        <button type="submit" id="btn-redefinir-submit" class="botao" style="width:100%">Salvar nova senha</button>
+      </form>
+
+      <form id="form-alterar-senha" class="oculto">
+        <h1 style="font-size:1.5rem;margin-top:0">Alterar senha</h1>
+        <p class="muted" id="as-usuario-info" style="font-size:0.88rem"></p>
+        <div class="campo"><label for="as-atual">Senha atual *</label><input id="as-atual" type="password" required autocomplete="current-password"></div>
+        <div class="campo"><label for="as-nova">Nova senha (mín. 8 caracteres) *</label><input id="as-nova" type="password" minlength="8" required autocomplete="new-password"></div>
+        <div class="campo"><label for="as-confirmar">Confirmar nova senha *</label><input id="as-confirmar" type="password" minlength="8" required autocomplete="new-password"></div>
+        <p class="aviso aviso-erro oculto" id="as-erro"></p>
+        <p class="aviso oculto" id="as-sucesso" style="background:#ECFDF5;border-color:#A7F3D0;color:#065F46"></p>
+        <button type="submit" id="btn-alterar-submit" class="botao" style="width:100%">Atualizar senha</button>
+        <div style="text-align:center;margin-top:14px">
+          <a href="index.html" style="font-size:0.86rem;font-weight:600">← Voltar ao início</a>
+        </div>
       </form>
 
       <form id="form-cadastro-usuario" class="oculto">
         <h1 style="font-size:1.5rem;margin-top:0">Criar conta</h1>
-        <p class="muted" style="font-size:0.88rem">Preencha seus dados abaixo para criar seu acesso ao CIMATEC Connect.</p>
+        <p class="muted" style="font-size:0.88rem">Preencha seus dados abaixo para criar seu acesso ao CIMATEC Connect.
+        </p>
         <div class="linha-campos">
-          <div class="campo"><label for="c-primeiro-nome">Primeiro nome *</label><input id="c-primeiro-nome" required autocomplete="given-name"></div>
-          <div class="campo"><label for="c-sobrenome">Sobrenome(s) *</label><input id="c-sobrenome" required autocomplete="family-name"></div>
+          <div class="campo"><label for="c-primeiro-nome">Primeiro nome *</label><input id="c-primeiro-nome" required
+              autocomplete="given-name"></div>
+          <div class="campo"><label for="c-sobrenome">Sobrenome(s) *</label><input id="c-sobrenome" required
+              autocomplete="family-name"></div>
         </div>
         <div class="campo"><label for="c-empresa">Empresa / Instituição</label><input id="c-empresa"
             placeholder="Opcional"></div>
@@ -54,96 +97,268 @@
     </div>
   </main>
 
-  <script src="js/config.js?v=20261204c"></script>
-  <script src="js/taxonomias.js?v=20261204c"></script>
-  <script src="js/dados-teste.js?v=20261204c"></script>
-  <script src="js/api.js?v=20261204c"></script>
-  <script src="js/layout.js?v=20261204c"></script>
+  <script src="js/config.js?v=20261209f"></script>
+  <script src="js/taxonomias.js?v=20261209f"></script>
+  <script src="js/dados-teste.js?v=20261209f"></script>
+  <script src="js/api.js?v=20261209f"></script>
+  <script src="js/layout.js?v=20261209f"></script>
   <script>
     montarLayout("");
+    const abasAuth = document.getElementById("abas-auth");
     const tabEntrar = document.getElementById("tab-entrar");
     const tabCriar = document.getElementById("tab-criar");
+    const tabAlterar = document.getElementById("tab-alterar-senha");
     const formLogin = document.getElementById("form-login");
     const formCriar = document.getElementById("form-cadastro-usuario");
+    const formRecuperar = document.getElementById("form-recuperar-senha");
+    const formRedefinir = document.getElementById("form-redefinir-senha");
+    const formAlterar = document.getElementById("form-alterar-senha");
 
-    function alternar(criar) {
-      formLogin.classList.toggle("oculto", criar);
-      formCriar.classList.toggle("oculto", !criar);
-      tabEntrar.classList.toggle("botao-linha", criar);
-      tabCriar.classList.toggle("botao-linha", !criar);
+    const usuarioLogado = API.usuarioAtual();
+    const paramsUrl = new URLSearchParams(location.search);
+    const acaoUrl = paramsUrl.get("acao");
+    const tokenUrl = paramsUrl.get("token");
+
+    function mostrarModo(modo) {
+      if (usuarioLogado && modo !== "alterar" && !(modo === "redefinir" && tokenUrl)) {
+        modo = "alterar";
+      }
+      if (!usuarioLogado && modo === "alterar") {
+        modo = "login";
+      }
+      [formLogin, formCriar, formRecuperar, formRedefinir, formAlterar].forEach(f => {
+        if (f) f.classList.add("oculto");
+      });
+      if (modo === "login" && formLogin) formLogin.classList.remove("oculto");
+      if (modo === "criar" && formCriar) formCriar.classList.remove("oculto");
+      if (modo === "recuperar" && formRecuperar) formRecuperar.classList.remove("oculto");
+      if (modo === "redefinir" && formRedefinir) formRedefinir.classList.remove("oculto");
+      if (modo === "alterar" && formAlterar) formAlterar.classList.remove("oculto");
+      if (tabEntrar) tabEntrar.classList.toggle("botao-linha", modo !== "login");
+      if (tabCriar) tabCriar.classList.toggle("botao-linha", modo !== "criar");
+      if (tabAlterar) tabAlterar.classList.toggle("botao-linha", modo !== "alterar");
     }
-    tabEntrar.addEventListener("click", () => alternar(false));
-    tabCriar.addEventListener("click", () => alternar(true));
+
+    if (usuarioLogado) {
+      // Impeditivo: usuário logado não vê nem acessa Login Premium, Criar conta ou Recuperar senha
+      if (abasAuth) abasAuth.classList.add("oculto");
+      if (tabEntrar) tabEntrar.remove();
+      if (tabCriar) tabCriar.remove();
+      if (formLogin) formLogin.remove();
+      if (formCriar) formCriar.remove();
+      if (formRecuperar) formRecuperar.remove();
+      document.getElementById("as-usuario-info").textContent =
+        `Sessão ativa: ${usuarioLogado.nome || usuarioLogado.email} (${usuarioLogado.email})`;
+      document.title = `Alterar senha · ${CONFIG.nomeSite}`;
+      mostrarModo(tokenUrl && acaoUrl === "redefinir-senha" ? "redefinir" : "alterar");
+    } else {
+      if (tabAlterar) tabAlterar.remove();
+      if (formAlterar) formAlterar.remove();
+      if (tokenUrl && (acaoUrl === "redefinir-senha" || !acaoUrl)) {
+        mostrarModo("redefinir");
+      } else {
+        mostrarModo("login");
+      }
+    }
+
+    if (tabEntrar) tabEntrar.addEventListener("click", () => mostrarModo("login"));
+    if (tabCriar) tabCriar.addEventListener("click", () => mostrarModo("criar"));
+    const linkEsqueci = document.getElementById("link-esqueci-senha");
+    if (linkEsqueci) {
+      linkEsqueci.addEventListener("click", e => {
+        e.preventDefault();
+        mostrarModo("recuperar");
+        const em = document.getElementById("l-email")?.value.trim();
+        if (em) document.getElementById("r-email").value = em;
+      });
+    }
+    const linkVoltarLogin = document.getElementById("link-voltar-login");
+    if (linkVoltarLogin) {
+      linkVoltarLogin.addEventListener("click", e => {
+        e.preventDefault();
+        mostrarModo("login");
+      });
+    }
+
+    formRecuperar.addEventListener("submit", async e => {
+      e.preventDefault();
+      const errEl = document.getElementById("r-erro");
+      const okEl = document.getElementById("r-sucesso");
+      const btn = document.getElementById("btn-recuperar-submit");
+      const orig = btn.textContent;
+      errEl.classList.add("oculto");
+      okEl.classList.add("oculto");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-btn" aria-hidden="true"></span> Enviando...';
+      try {
+        const res = await API.esqueciSenha(document.getElementById("r-email").value.trim());
+        okEl.textContent = res.local
+          ? "Modo offline: em ambiente conectado ao servidor, enviamos um link de redefinição para o seu e-mail."
+          : (res.message || "Se o e-mail estiver cadastrado, enviamos o link de recuperação de senha.");
+        okEl.classList.remove("oculto");
+      } catch (err) {
+        errEl.textContent = err.message || "Erro ao solicitar recuperação.";
+        errEl.classList.remove("oculto");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    });
+
+    formRedefinir.addEventListener("submit", async e => {
+      e.preventDefault();
+      const errEl = document.getElementById("rd-erro");
+      const okEl = document.getElementById("rd-sucesso");
+      const btn = document.getElementById("btn-redefinir-submit");
+      const orig = btn.textContent;
+      errEl.classList.add("oculto");
+      okEl.classList.add("oculto");
+      const novaSenha = document.getElementById("rd-senha").value;
+      const conf = document.getElementById("rd-confirmar").value;
+      if (novaSenha.length < 8) {
+        errEl.textContent = "A senha deve ter no mínimo 8 caracteres.";
+        errEl.classList.remove("oculto");
+        return;
+      }
+      if (novaSenha !== conf) {
+        errEl.textContent = "A confirmação de senha não confere.";
+        errEl.classList.remove("oculto");
+        return;
+      }
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-btn" aria-hidden="true"></span> Salvando...';
+      try {
+        await API.redefinirSenha({ token: tokenUrl, novaSenha });
+        okEl.textContent = "Senha redefinida com sucesso! Você já pode fazer login.";
+        okEl.classList.remove("oculto");
+        setTimeout(() => mostrarModo("login"), 1800);
+      } catch (err) {
+        errEl.textContent = err.message || "Erro ao redefinir senha.";
+        errEl.classList.remove("oculto");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    });
+
+    formAlterar.addEventListener("submit", async e => {
+      e.preventDefault();
+      const errEl = document.getElementById("as-erro");
+      const okEl = document.getElementById("as-sucesso");
+      const btn = document.getElementById("btn-alterar-submit");
+      const orig = btn.textContent;
+      errEl.classList.add("oculto");
+      okEl.classList.add("oculto");
+      const senhaAtual = document.getElementById("as-atual").value;
+      const novaSenha = document.getElementById("as-nova").value;
+      const conf = document.getElementById("as-confirmar").value;
+      if (novaSenha.length < 8) {
+        errEl.textContent = "A nova senha deve ter no mínimo 8 caracteres.";
+        errEl.classList.remove("oculto");
+        return;
+      }
+      if (novaSenha !== conf) {
+        errEl.textContent = "A confirmação da nova senha não confere.";
+        errEl.classList.remove("oculto");
+        return;
+      }
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-btn" aria-hidden="true"></span> Atualizando...';
+      try {
+        await API.alterarSenha({ senhaAtual, novaSenha });
+        okEl.textContent = "Senha alterada com sucesso!";
+        okEl.classList.remove("oculto");
+        formAlterar.reset();
+      } catch (err) {
+        errEl.textContent = err.message || "Não foi possível alterar a senha.";
+        errEl.classList.remove("oculto");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    });
 
     function destinoPosLogin() {
       const voltar = new URLSearchParams(location.search).get("voltar");
       return voltar && !/^[a-z]+:\/\//i.test(voltar) ? voltar : "index.html";
     }
 
-    formLogin.addEventListener("keydown", e => {
-      if (e.key === "Enter") {
+    if (formLogin) {
+      formLogin.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          formLogin.requestSubmit(document.getElementById("btn-entrar-submit"));
+        }
+      });
+
+      formLogin.addEventListener("submit", async e => {
         e.preventDefault();
-        formLogin.requestSubmit(document.getElementById("btn-entrar-submit"));
-      }
-    });
-
-    formLogin.addEventListener("submit", async e => {
-      e.preventDefault();
-      const errEl = document.getElementById("l-erro");
-      const btn = document.getElementById("btn-entrar-submit");
-      const textoOrig = btn.textContent;
-      errEl.classList.add("oculto");
-      btn.disabled = true;
-      btn.innerHTML = '<span class="spinner-btn" aria-hidden="true"></span> Entrando...';
-      try {
-        await API.entrar(document.getElementById("l-email").value.trim(), {
-          senha: document.getElementById("l-senha").value
-        });
-        location.href = destinoPosLogin();
-      } catch (err) {
-        errEl.textContent = err.message || "Falha ao autenticar.";
-        errEl.classList.remove("oculto");
-        btn.disabled = false;
-        btn.textContent = textoOrig;
-      }
-    });
-
-    formCriar.addEventListener("submit", async e => {
-      e.preventDefault();
-      const errEl = document.getElementById("c-erro");
-      const btn = document.getElementById("btn-criar-submit");
-      const textoOrig = btn.textContent;
-      errEl.classList.add("oculto");
-      btn.disabled = true;
-      btn.innerHTML = '<span class="spinner-btn" aria-hidden="true"></span> Criando conta...';
-      try {
-        const primeiroNome = document.getElementById("c-primeiro-nome").value.trim();
-        const sobrenome = document.getElementById("c-sobrenome").value.trim();
-        const senha = document.getElementById("c-senha").value;
-        const confirmarSenha = document.getElementById("c-confirmar-senha").value;
-        if (senha.length < 8) {
-          throw new Error("A senha deve ter no mínimo 8 caracteres.");
+        if (API.usuarioAtual()) {
+          location.replace("login.html?acao=alterar-senha");
+          return;
         }
-        if (senha !== confirmarSenha) {
-          throw new Error("A confirmação de senha não confere.");
+        const errEl = document.getElementById("l-erro");
+        const btn = document.getElementById("btn-entrar-submit");
+        const textoOrig = btn.textContent;
+        errEl.classList.add("oculto");
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-btn" aria-hidden="true"></span> Entrando...';
+        try {
+          await API.entrar(document.getElementById("l-email").value.trim(), {
+            senha: document.getElementById("l-senha").value
+          });
+          location.href = destinoPosLogin();
+        } catch (err) {
+          errEl.textContent = err.message || "Falha ao autenticar.";
+          errEl.classList.remove("oculto");
+          btn.disabled = false;
+          btn.textContent = textoOrig;
         }
-        await API.cadastrarUsuario({
-          nome: `${primeiroNome} ${sobrenome}`.trim(),
-          primeiroNome,
-          sobrenome,
-          empresa: document.getElementById("c-empresa").value.trim(),
-          email: document.getElementById("c-email").value.trim(),
-          senha,
-          aceitouTermos: document.getElementById("c-termos").checked
-        });
-        location.href = destinoPosLogin();
-      } catch (err) {
-        errEl.textContent = err.message || "Erro ao cadastrar conta.";
-        errEl.classList.remove("oculto");
-        btn.disabled = false;
-        btn.textContent = textoOrig;
-      }
-    });
+      });
+    }
+
+    if (formCriar) {
+      formCriar.addEventListener("submit", async e => {
+        e.preventDefault();
+        if (API.usuarioAtual()) {
+          location.replace("login.html?acao=alterar-senha");
+          return;
+        }
+        const errEl = document.getElementById("c-erro");
+        const btn = document.getElementById("btn-criar-submit");
+        const textoOrig = btn.textContent;
+        errEl.classList.add("oculto");
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-btn" aria-hidden="true"></span> Criando conta...';
+        try {
+          const primeiroNome = document.getElementById("c-primeiro-nome").value.trim();
+          const sobrenome = document.getElementById("c-sobrenome").value.trim();
+          const senha = document.getElementById("c-senha").value;
+          const confirmarSenha = document.getElementById("c-confirmar-senha").value;
+          if (senha.length < 8) {
+            throw new Error("A senha deve ter no mínimo 8 caracteres.");
+          }
+          if (senha !== confirmarSenha) {
+            throw new Error("A confirmação de senha não confere.");
+          }
+          await API.cadastrarUsuario({
+            nome: `${primeiroNome} ${sobrenome}`.trim(),
+            primeiroNome,
+            sobrenome,
+            empresa: document.getElementById("c-empresa").value.trim(),
+            email: document.getElementById("c-email").value.trim(),
+            senha,
+            aceitouTermos: document.getElementById("c-termos").checked
+          });
+          location.href = destinoPosLogin();
+        } catch (err) {
+          errEl.textContent = err.message || "Erro ao cadastrar conta.";
+          errEl.classList.remove("oculto");
+          btn.disabled = false;
+          btn.textContent = textoOrig;
+        }
+      });
+    }
   </script>
 </body>
 

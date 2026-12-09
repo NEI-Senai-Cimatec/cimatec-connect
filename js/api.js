@@ -189,6 +189,7 @@ const API = {
     const lista = this.listarStartups();
     return {
       total: lista.length,
+      organizacoes: this.listarOrganizacoes().length,
       paises: new Set(lista.map(s => s.pais || "Brasil")).size,
       estados: new Set(lista.filter(s => (s.pais || "Brasil") === "Brasil" && TAXONOMIAS.ufs[s.uf]).map(s => s.uf)).size,
       setores: new Set(lista.map(s => s.setor).filter(v => v && v !== "nao-informado")).size
@@ -638,6 +639,74 @@ const API = {
       }
     }
     return this.entrar(emailNorm, { nome, empresa, senha, nivel: "basico" });
+  },
+  async esqueciSenha(email) {
+    const emailNorm = (email || "").trim().toLowerCase();
+    if (!emailNorm) throw new Error("Informe seu e-mail.");
+    if (this.temBackendHttp()) {
+      const resp = await fetch(`${this._apiBase()}/api/auth/forgot-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: emailNorm })
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(data.error || "Não foi possível enviar a recuperação de senha.");
+      return data;
+    }
+    return { ok: true, local: true };
+  },
+  async redefinirSenha({ token, novaSenha }) {
+    if (!novaSenha || novaSenha.length < 8) throw new Error("A nova senha deve ter no mínimo 8 caracteres.");
+    if (this.temBackendHttp()) {
+      const resp = await fetch(`${this._apiBase()}/api/auth/reset-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token, novaSenha })
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(data.error || "Não foi possível redefinir a senha.");
+      return data;
+    }
+    return { ok: true, local: true };
+  },
+  async alterarSenha({ senhaAtual, novaSenha }) {
+    const u = this.usuarioAtual();
+    if (!u) throw new Error("Você precisa estar logado para alterar a senha.");
+    if (!novaSenha || novaSenha.length < 8) throw new Error("A nova senha deve ter no mínimo 8 caracteres.");
+    if (this.temBackendHttp()) {
+      const resp = await fetch(`${this._apiBase()}/api/auth/change-password`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ senhaAtual, novaSenha })
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(data.error || "Não foi possível alterar a senha.");
+      return data;
+    }
+    const lista = this._garantirUsuariosIniciais();
+    const reg = lista.find(x => x.email === u.email);
+    if (reg) {
+      reg.atualizadoEm = new Date().toISOString();
+      Armazem.salvar("rs_usuarios", lista);
+    }
+    return { ok: true, local: true };
+  },
+  async enviarContato(dados) {
+    if (this.temBackendHttp()) {
+      try {
+        const resp = await fetch(`${this._apiBase()}/api/contato`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(dados)
+        });
+        if (resp.ok) return await resp.json();
+      } catch { /* fallback local abaixo */ }
+    }
+    const lista = Armazem.ler("rs_contatos", []);
+    lista.push({ ...dados, em: new Date().toISOString() });
+    Armazem.salvar("rs_contatos", lista);
+    return { ok: true, local: true };
   },
   async sair() {
     if (this.temBackendHttp()) {

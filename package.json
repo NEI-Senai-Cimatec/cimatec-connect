@@ -9,7 +9,8 @@
   "scripts": {
     "build": "node scripts/build_check.mjs",
     "start": "node server.mjs",
-    "migrate": "node scripts/migrate_neon.mjs"
+    "migrate": "node scripts/migrate_neon.mjs",
+    "sync:diario": "node scripts/etl_bases_cimatec.mjs"
   },
   "dependencies": {
     "@neon/auth": "^0.8.2",

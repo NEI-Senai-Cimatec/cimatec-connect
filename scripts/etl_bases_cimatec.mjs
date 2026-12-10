@@ -623,6 +623,92 @@ async function buscarOportunidadesFapesb() {
   }
 }
 
+async function buscarOportunidadesCimatec() {
+  const monitor = {
+    verificadoEm: new Date().toISOString(),
+    fontes: ["https://senaicimatec.rds.land/cimatecstartups", "https://www.senaicimatec.com.br/?s=CIMATEC+Startups"],
+    oportunidadesDetectadas: [],
+    noticiasStartups: []
+  };
+  const ops = [];
+  const agora = Date.now();
+  const emDias = d => new Date(agora + d * 86400000).toISOString();
+
+  const htmlRds = await fetchTextSafe("https://senaicimatec.rds.land/cimatecstartups", 15000);
+  if (htmlRds) {
+    const pdfs = [...new Set(htmlRds.match(/https?:\/\/[^\s"'<>]+\.pdf/gi) || [])];
+    const chamInc = pdfs.find(u => /INCUBACAO/i.test(u));
+    if (chamInc) {
+      ops.push({
+        titulo: "Chamada de Incubação CIMATEC Startups (SENAI CIMATEC)",
+        tipo: "aceleracao",
+        organizacao: "SENAI CIMATEC",
+        fonte: "CIMATEC Startups",
+        tema: "Incubação de Startups e Deeptechs",
+        situacao: "fluxo-continuo",
+        fluxoContinuo: true,
+        prazo: emDias(180),
+        dataInicio: new Date(agora).toISOString(),
+        modalidade: "Presencial / Híbrido (Salvador/BA)",
+        local: "Salvador, BA · Habitat CIMATEC Startups",
+        valorOuBeneficio: "Infraestrutura equipada, mentorias, suporte técnico e conexão com a indústria",
+        setores: ["industria", "software", "energia", "meio-ambiente", "saude", "quantica"],
+        ufs: ["BA"],
+        estagios: ["ideacao", "validacao", "operacao"],
+        descricao: "Programa de incubação do Habitat SENAI CIMATEC Startups para desenvolvimento e formalização de novos negócios de base tecnológica.",
+        detalhes: "Acompanhamento contínuo, mentorias coletivas, apoio à captação de recursos e acesso ao ecossistema SENAI CIMATEC.",
+        requisitos: "Consultar edital oficial na página do CIMATEC Startups.",
+        siteDivulgacao: "https://senaicimatec.rds.land/cimatecstartups",
+        link: chamInc,
+        contato: "cimatec.startups@fieb.org.br"
+      });
+    }
+    ops.push({
+      titulo: "Comunidade CIMATEC Startups e Desafios de Inovação Aberta",
+      tipo: "beneficio",
+      organizacao: "SENAI CIMATEC",
+      fonte: "CIMATEC Startups",
+      tema: "Inovação Aberta e Conexão com Corporações",
+      situacao: "fluxo-continuo",
+      fluxoContinuo: true,
+      prazo: emDias(365),
+      dataInicio: new Date(agora).toISOString(),
+      modalidade: "Fluxo contínuo · Nacional",
+      local: "Salvador, BA / Nacional",
+      valorOuBeneficio: "Conexão com corporações, acesso antecipado a editais, mentorias e benefícios em parceiros",
+      setores: [],
+      ufs: [],
+      estagios: ["ideacao", "validacao", "operacao", "tracao", "escala"],
+      descricao: "Inscrição gratuita na comunidade CIMATEC Startups para conexão com empresas, indústrias e desafios estratégicos promovidos pelo SENAI CIMATEC.",
+      detalhes: "Mais de 630 startups conectadas, corporações parceiras e desafios de inovação aberta lançados continuamente.",
+      requisitos: "Preencher formulário oficial de participação no portal CIMATEC Startups.",
+      siteDivulgacao: "https://senaicimatec.rds.land/cimatecstartups",
+      link: "https://senaicimatec.rds.land/cimatecstartups",
+      contato: "cimatec.startups@fieb.org.br"
+    });
+    monitor.oportunidadesDetectadas = ops.map(o => ({ titulo: o.titulo, link: o.link }));
+  }
+
+  const htmlBusca = await fetchTextSafe("https://www.senaicimatec.com.br/?s=CIMATEC+Startups", 15000);
+  if (htmlBusca) {
+    const links = [...htmlBusca.matchAll(/<a[^>]+href="(https:\/\/senaicimatec\.com\.br\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)];
+    const vistos = new Set();
+    for (const [, href, inner] of links) {
+      const txt = decodeHtml(inner);
+      if (!txt || txt.length < 18 || /ler mais|saiba mais|política/i.test(txt) || vistos.has(href)) continue;
+      if (/startup|incub|acelera|chamada|edital|quiin/i.test(`${txt} ${href}`)) {
+        vistos.add(href);
+        monitor.noticiasStartups.push({ titulo: txt, link: href });
+      }
+    }
+  }
+
+  try {
+    fs.writeFileSync(path.join(ROOT, "dados", "monitoramento_cimatec.json"), JSON.stringify(monitor, null, 2), "utf8");
+  } catch { /* ignore */ }
+  return ops;
+}
+
 function chamadasNacionaisVerificadas() {
   const agora = Date.now();
   const emDias = d => new Date(agora + d * 86400000).toISOString();
@@ -1750,12 +1836,13 @@ async function main() {
     return { ...o, fonte: o.fonte || o.organizacao, situacao: o.situacao || "aberta", siteDivulgacao: o.siteDivulgacao || sitePorOrg(o), link: linkFix };
   });
 
-  console.log("2. Buscando bases externas (GitHub Global MIT/CC-BY, CVM FIPs, VCList Global, FAPESB, Grants.gov EUA, Devpost)...");
-  const [yigit, aiGlobal, vclist, fapesbOps, euaOps, devpostOps] = await Promise.all([
+  console.log("2. Buscando bases externas (GitHub Global MIT/CC-BY, CVM FIPs, VCList Global, FAPESB, CIMATEC Startups, Grants.gov EUA, Devpost)...");
+  const [yigit, aiGlobal, vclist, fapesbOps, cimatecOps, euaOps, devpostOps] = await Promise.all([
     buscarYigitStartups(),
     buscarAiStartupsGlobal(),
     buscarVcListGlobal(),
     buscarOportunidadesFapesb(),
+    buscarOportunidadesCimatec(),
     buscarOportunidadesEuaGrants(),
     buscarHackathonsDevpost()
   ]);
@@ -1771,7 +1858,10 @@ async function main() {
   }
 
   const slugsShark = new Set(["investeendo", "yapuana", "gourmetzinho", "ciclo-organico", "yoface"]);
-  const slugsCimatec = new Set(["quantuloop", "qugem", "flyserv-drones", "trl9-tech-ltd", "trackfy", "yoface"]);
+  const slugsCimatec = new Set([
+    "quantuloop", "qugem", "flyserv-drones", "trl9-tech-ltd", "trackfy", "yoface",
+    "violet-wound", "alimentae-cimatec", "biohealative", "neoalgest", "escrev-ia"
+  ]);
   const startupsFinal = deduplicarStartups([...startupsOrig, ...curadas, ...yigit, ...aiGlobal, ...externosManual]).map(s => ({
     ...s,
     sharkTank: !!(s.sharkTank || slugsShark.has(s.slug)),
@@ -1783,6 +1873,7 @@ async function main() {
   const opsCandidatas = [
     ...chamadasNacionaisVerificadas().map(o => ({ ...o, siteDivulgacao: o.siteDivulgacao || sitePorOrg(o) })),
     ...chamadasGlobaisVerificadas(),
+    ...cimatecOps,
     ...fapesbOps,
     ...euaOps,
     ...devpostOps

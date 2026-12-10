@@ -1,0 +1,42 @@
+name: Atualização Diária de Oportunidades e Startups
+
+on:
+  schedule:
+    # Executa diariamente às 06:15 UTC (03:15 BRT)
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar-bases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Executar busca diária nas bases e no site do SENAI CIMATEC
+        working-directory: .
+        run: node scripts/etl_bases_cimatec.mjs
+
+      - name: Validar build do site
+        run: node scripts/build_check.mjs
+
+      - name: Publicar atualizações caso haja novidades
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add js/dados-teste.js dados/startups_brasil_base_aberta.csv dados/fontes_oficiais.md dados/monitoramento_cimatec.json
+            git commit -m "chore: atualização diária de oportunidades e startups CIMATEC"
+            git push
+          else
+            echo "Nenhuma alteração detectada nas bases."
+          fi
